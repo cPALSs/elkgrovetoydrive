@@ -117,6 +117,7 @@
         name: sp.name,
         tier,
         tierLabel,
+        caption: sp.caption || "",
         recognition,
         cardBg: sp.cardBg || "",
         logoUrl: resolveLogoUrl(sp.logo, bust),
@@ -144,6 +145,7 @@
         name: best.name,
         tierLabel: best.tierLabel,
         recognition: best.recognition,
+        caption: best.caption,
         cardBg: best.cardBg,
         logoUrl: best.logoUrl,
         label: `${best.name} (${best.tierLabel})`,
@@ -155,6 +157,10 @@
 
   function renderSlideHtml(slide) {
     let visualHtml;
+    const logoSize = slide.logoUrl ? imageSizes.get(slide.logoUrl) : null;
+    // Wide wordmarks (e.g. AnnaLee 2:1, Parkwest ~2:1) get an inset so they clear the white circle edge.
+    const isWideLogo = Boolean(logoSize && logoSize.w && logoSize.h && logoSize.w / logoSize.h > 1.6);
+    const wrapClass = isWideLogo ? "sponsor-logo-wrap is-wide" : "sponsor-logo-wrap";
     if (slide.logoUrl) {
       if (slide.cardBg) {
         const size = imageSizes.get(slide.logoUrl);
@@ -165,17 +171,28 @@
         visualHtml = `<img src="${escapeHtml(slide.logoUrl)}" alt="${escapeHtml(slide.name)}" />`;
       }
     } else {
-      visualHtml = `<div class="sponsor-wordmark">${escapeHtml(slide.name)}</div>`;
+      // Text-only sponsors: caption (e.g. "events + automation") sits directly under the name.
+      const captionHtml = slide.caption
+        ? `<div class="sponsor-wordmark-caption">${escapeHtml(slide.caption)}</div>`
+        : "";
+      visualHtml = `<div class="sponsor-wordmark-stack"><div class="sponsor-wordmark">${escapeHtml(slide.name)}</div>${captionHtml}</div>`;
     }
+    // Logo sponsors: caption goes below the tier/recognition lines instead.
+    const bottomCaption = slide.logoUrl && slide.caption;
 
     return `
-      <div class="sponsor-logo-wrap">
+      <div class="${wrapClass}">
         ${visualHtml}
       </div>
       <div class="sponsor-tier">${escapeHtml(slide.tierLabel)}</div>
       ${
         slide.recognition
           ? `<div class="sponsor-recognition">${escapeHtml(slide.recognition)}</div>`
+          : ""
+      }
+      ${
+        bottomCaption
+          ? `<div class="sponsor-caption">${escapeHtml(slide.caption)}</div>`
           : ""
       }
     `;

@@ -133,6 +133,12 @@ body.cursor-hidden {
   display: block;
 }
 
+/* Wide wordmarks: inset so the letterforms clear the white circle edge */
+.sponsor-logo-wrap.is-wide img {
+  width: 80%;
+  height: 80%;
+}
+
 .sponsor-logo-plate {
   max-width: 92%;
   max-height: 92%;
@@ -181,6 +187,24 @@ body.cursor-hidden {
   word-wrap: break-word;
 }
 
+.sponsor-wordmark-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 92%;
+}
+
+.sponsor-wordmark-caption {
+  margin-top: 1cqh;
+  font-size: 3.4cqh;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ss-ink-dark);
+  opacity: 0.85;
+}
+
 .sponsor-tier {
   margin-top: 3cqh;
   font-size: 3.25cqh;
@@ -198,6 +222,18 @@ body.cursor-hidden {
   color: var(--ss-recognition-ink);
   line-height: 1.25;
   max-width: 92%;
+}
+
+/* Second line under recognition (e.g. in-kind service caption) */
+.sponsor-caption {
+  margin-top: 0.4cqh;
+  font-size: 2.6cqh;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--ss-recognition-ink);
+  line-height: 1.25;
+  max-width: 92%;
+  opacity: 0.85;
 }
 
 /* Loading & error overlays */
