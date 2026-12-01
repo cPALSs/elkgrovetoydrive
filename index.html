@@ -90,6 +90,10 @@
           </a>
         </div>
       </div>
+      <div class="festival-benefitting" aria-label="Benefitting">
+        <p class="festival-benefitting-label">Benefitting</p>
+        <p>Cosumnes Fire Department · Elk Grove PD Toy Project · Lac Hong Vietnamese School · Miracles in Old Elk Grove · xHope</p>
+      </div>
       <section>
         <h2>Help build the 10th Annual Toy Drive</h2>
         <p><a href="/volunteer/">Volunteer at event</a> · <a href="/team/">Join the team</a> · <a href="/sponsorship/">Sponsor the event</a></p>
@@ -109,6 +113,7 @@
         mountFooter,
         renderEventSummary,
         renderHostedBy,
+        renderBenefitting,
         setPageTitle,
         escapeHtml,
         renderPhotoStrip,
@@ -152,6 +157,7 @@
           <hr class="home-rule" />
           <div class="home-below">
             ${renderHostedBy(site)}
+            ${renderBenefitting(site)}
             <section class="content-section home-build-cta">
               <h2>${escapeHtml(h.headline)}</h2>
               <div class="cta-row">

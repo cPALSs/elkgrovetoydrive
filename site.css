@@ -463,6 +463,122 @@ body.ls-nav-open {
   color: var(--text);
 }
 
+.festival-benefitting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  margin: 0 0 1.75rem;
+}
+
+.festival-benefitting-label {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.festival-benefitting-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.85rem 1rem;
+  width: min(100%, 40rem);
+  align-items: start;
+  justify-items: center;
+}
+
+.festival-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+  max-width: 7.5rem;
+}
+
+.festival-benefit:hover .festival-benefit-mark,
+.festival-benefit:focus-visible .festival-benefit-mark {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+.festival-benefit-mark {
+  --benefit-mark-size: clamp(4.25rem, 16vw, 5.5rem);
+  display: grid;
+  place-items: center;
+  width: var(--benefit-mark-size);
+  height: var(--benefit-mark-size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  box-sizing: border-box;
+}
+
+.festival-benefit-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* EGPD / Lac Hong — round seals, fill the circle. */
+.festival-benefit-mark--fill img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Miracles — whole asset; object-position centers the ornament circle (topper clips). */
+.festival-benefit-mark--miracles img {
+  object-fit: cover;
+  /* cy≈204/393 → ~52%; slight scale so wood ring fills and topper clips */
+  object-position: center 52%;
+  transform: translateY(-5px) scale(1.1);
+}
+
+/* Fire — whole shield; under-size so the crest fits inside the circle (no corner clip). */
+.festival-benefit-mark--fire img {
+  width: 82%; /* was 78%; +5% zoom */
+  height: 82%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* xHope — trimmed asset; optically center by radial balance (type sits lower than bbox mid). */
+.festival-benefit-mark--xhope img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  object-position: center;
+  /* Shift up so SW/SE type clearance matches NW/NE canopy (~20px / 433). */
+  transform: translateY(-4.6%);
+}
+
+.festival-benefit-initial {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.festival-benefit-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--muted);
+  text-align: center;
+}
+
+.festival-benefit:hover .festival-benefit-label,
+.festival-benefit:focus-visible .festival-benefit-label {
+  color: var(--text);
+}
+
 .home-flyer {
   margin: 0;
   max-width: none;

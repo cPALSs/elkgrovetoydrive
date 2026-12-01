@@ -578,6 +578,46 @@
     `;
   }
 
+  function renderBenefitting(site) {
+    const charities = site?.charities ?? {};
+    const partners = Array.isArray(charities.partners) ? charities.partners : [];
+    if (!partners.length) return "";
+    const label = charities.benefittingLabel || "Benefitting";
+    const items = partners
+      .map((partner) => {
+        const name = partner?.name || "";
+        if (!name) return "";
+        const href = String(partner?.url || "/charities/").trim() || "/charities/";
+        const logo = String(partner?.logo || "").trim();
+        const external = /^https?:\/\//i.test(href);
+        const rel = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+        // Per-logo CSS fit (assets stay whole — position/scale in the circle).
+        let markFit = "festival-benefit-mark--fill";
+        if (/cosumnes/i.test(logo)) markFit = "festival-benefit-mark--fire";
+        else if (/miracles/i.test(logo)) markFit = "festival-benefit-mark--miracles";
+        else if (/xhope/i.test(logo)) markFit = "festival-benefit-mark--xhope";
+        const logoSrc = logo
+          ? `${logo}${logo.includes("?") ? "&" : "?"}v=css-fit9`
+          : "";
+        const img = logoSrc
+          ? `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(name)}" width="96" height="96" loading="lazy" decoding="async" />`
+          : `<span class="festival-benefit-initial" aria-hidden="true">${escapeHtml(name.charAt(0))}</span>`;
+        return `<a class="festival-benefit" href="${escapeHtml(href)}"${rel}>
+          <span class="festival-benefit-mark ${markFit}">${img}</span>
+          <span class="festival-benefit-label">${escapeHtml(name)}</span>
+        </a>`;
+      })
+      .filter(Boolean)
+      .join("");
+    if (!items) return "";
+    return `
+      <div class="festival-benefitting" aria-label="${escapeHtml(label)}">
+        <p class="festival-benefitting-label">${escapeHtml(label)}</p>
+        <div class="festival-benefitting-row">${items}</div>
+      </div>
+    `;
+  }
+
   function slugifyHeading(text) {
     return String(text)
       .toLowerCase()
@@ -1866,6 +1906,7 @@
     renderDocToc,
     renderEventSummary,
     renderHostedBy,
+    renderBenefitting,
     loadSeasonEvents,
     initMediaPlayers,
     renderMediaPage,
