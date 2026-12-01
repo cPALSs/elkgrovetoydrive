@@ -357,6 +357,51 @@
         "mission": "Empowers vulnerable children and families in the Sacramento region with hope, love, education, and support — serving foster and adoptive families, youth aging out of care, unsheltered teens, and families in hardship."
       }
     ],
+    "pastBeneficiariesTitle": "Past beneficiaries",
+    "pastBeneficiariesLead": "Thank you to the charity partners who received toys from past Toy Drive celebrations.",
+    "pastBeneficiariesTocLabel": "Past beneficiaries",
+    "past": [
+      {
+        "year": "2025",
+        "partners": [
+          {
+            "name": "xHope",
+            "url": "https://xhopemissions.org/",
+            "displayUrl": "xHopeMissions.org",
+            "logo": "/charities/logos/xhope.png",
+            "mission": "Empowers vulnerable children and families in the Sacramento region with hope, love, education, and support — serving foster and adoptive families, youth aging out of care, unsheltered teens, and families in hardship."
+          },
+          {
+            "name": "Dr. Sun Yat-sen Chinese School",
+            "url": "https://www.sacramentoindochinese.org/",
+            "displayUrl": "SacramentoIndochinese.org",
+            "logo": "/charities/logos/scifa.png",
+            "mission": "Part of SCIFA (Sacramento Chinese of Indochina Friendship Association): preserves language and culture for ethnic Chinese families from Southeast Asia, and runs a Chinese school plus community mutual-aid."
+          },
+          {
+            "name": "Marayah Cares Foundation",
+            "url": "https://marayahcaresfoundation.com/",
+            "displayUrl": "MarayahCaresFoundation.com",
+            "logo": "/charities/logos/marayah.png",
+            "mission": "Honors Marayah’s memory by helping families facing childhood cancer costs, supporting youth through education and athletics, and protecting neglected or abused animals."
+          },
+          {
+            "name": "Cosumnes Fire Department",
+            "url": "https://cosumnescsd.gov/",
+            "displayUrl": "CosumnesCSD.gov",
+            "logo": "/charities/logos/cosumnes.png",
+            "mission": "Provides fire protection and emergency medical services for Elk Grove and Galt; also runs community holiday outreach such as the Toy Project and Santa & Sirens toy collections."
+          },
+          {
+            "name": "Lac Hong Vietnamese School",
+            "url": "https://lachongcenter.org/",
+            "displayUrl": "LacHongCenter.org",
+            "logo": "/charities/logos/lachong.png",
+            "mission": "Volunteer-run Vietnamese Parent Teacher Association (since 1988) that teaches Vietnamese language and culture to younger generations in the Sacramento area."
+          }
+        ]
+      }
+    ],
     "becomeRecipient": {
       "prompt": "Interested in becoming a recipient charity?",
       "cta": "Email us",

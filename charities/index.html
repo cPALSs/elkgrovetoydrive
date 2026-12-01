@@ -60,12 +60,64 @@
         escapeHtml,
       } = window.ToyDriveSite;
       initPageShell("charities");
+
+      // TOC scroll-spy + Past beneficiaries tabs <-> URL hash.
+      // #partners, #past-beneficiaries-2025, #become-a-recipient.
+      // #past-beneficiaries opens the first past year tab.
+      function initPastBeneficiariesHash() {
+        const section = document.getElementById("past-beneficiaries");
+        const tabs = section?.querySelector("[data-ls-tabs]");
+        if (!section || !tabs) return;
+        const firstYear =
+          (tabs.querySelector('[role="tab"]')?.id || "").replace("past-beneficiaries-tab-", "") ||
+          "2025";
+        const activePastYear = () => {
+          const tab = tabs.querySelector('[role="tab"][aria-selected="true"]');
+          const year = (tab?.id || "").replace("past-beneficiaries-tab-", "");
+          return /^\d{4}$/.test(year) ? year : firstYear;
+        };
+        const setHash = (next) => {
+          if (next && window.location.hash !== `#${next}`) {
+            try {
+              window.history.replaceState(null, "", `#${next}`);
+            } catch {}
+          }
+        };
+        const toc = document.querySelector("[data-ls-toc], .ls-doc-toc, .site-doc-toc");
+        if (toc) {
+          new MutationObserver(() => {
+            const active = toc.querySelector('[data-toc-target][aria-current="location"]');
+            const id = active?.getAttribute("data-toc-target");
+            if (!id) return;
+            setHash(id === "past-beneficiaries" ? `past-beneficiaries-${activePastYear()}` : id);
+          }).observe(toc, { attributes: true, subtree: true, attributeFilter: ["aria-current"] });
+        }
+        tabs.addEventListener("ls:tab-change", (event) => {
+          const year = (event.detail?.tab?.id || "").replace("past-beneficiaries-tab-", "");
+          if (/^\d{4}$/.test(year)) setHash(`past-beneficiaries-${year}`);
+        });
+        const openFromHash = () => {
+          let h = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+          const year =
+            /^past-beneficiaries-(\d{4})$/.exec(h)?.[1] ??
+            (h === "past-beneficiaries" ? firstYear : null);
+          if (!year) return;
+          document.getElementById(`past-beneficiaries-tab-${year}`)?.click();
+          section.scrollIntoView({ block: "start" });
+        };
+        window.addEventListener("hashchange", openFromHash);
+        openFromHash();
+      }
+
       try {
         const site = await loadSiteData();
         setPageTitle(site, "Local charities");
         document.getElementById("main").innerHTML = renderCharitiesPage(site.charities);
-        initDocToc();
+        window.LSDS?.initTabs?.(document.getElementById("main"));
+        // syncHash off: this page owns the hash for past-beneficiaries tabs.
+        initDocToc({ syncHash: false });
         mountFooter(site);
+        initPastBeneficiariesHash();
       } catch (err) {
         document.getElementById("main").innerHTML = `<p class="error-panel">${escapeHtml(err.message)}</p>`;
       }

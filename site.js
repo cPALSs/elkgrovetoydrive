@@ -645,8 +645,8 @@
     ];
   }
 
-  function initDocToc() {
-    return window.DocScroll.init();
+  function initDocToc(options) {
+    return window.DocScroll.init(options);
   }
 
   function renderToyCountCards(toyCounts) {
@@ -1436,17 +1436,8 @@
     });
   }
 
-  function renderCharitiesPage(charities) {
-    const partners = charities?.partners ?? [];
-    const become = charities?.becomeRecipient ?? {};
-    const mailto =
-      become.email &&
-      `mailto:${become.email}?subject=${encodeURIComponent(become.emailSubject ?? "Toy Drive recipient charity interest")}`;
-    const tocItems = [
-      { id: "partners", label: charities?.seasonLabel ?? "Partners" },
-      ...(mailto ? [{ id: "become-a-recipient", label: "Become a recipient" }] : []),
-    ];
-    const partnerCards = partners
+  function renderCharityPartnerCards(partners) {
+    return (partners ?? [])
       .map((partner) => {
         const label = partner.displayUrl ?? partner.url ?? partner.name;
         const logo = partner.logo
@@ -1467,6 +1458,52 @@
         return `<div class="charity-card">${body}</div>`;
       })
       .join("");
+  }
+
+  function renderCharitiesPage(charities) {
+    const partners = charities?.partners ?? [];
+    const pastYears = (charities?.past ?? []).filter((item) => item?.year && Array.isArray(item.partners));
+    const become = charities?.becomeRecipient ?? {};
+    const mailto =
+      become.email &&
+      `mailto:${become.email}?subject=${encodeURIComponent(become.emailSubject ?? "Toy Drive recipient charity interest")}`;
+    const tocItems = [
+      { id: "partners", label: charities?.seasonLabel ?? "Partners" },
+      ...(pastYears.length
+        ? [{ id: "past-beneficiaries", label: charities?.pastBeneficiariesTocLabel ?? "Past beneficiaries" }]
+        : []),
+      ...(mailto ? [{ id: "become-a-recipient", label: "Become a recipient" }] : []),
+    ];
+    const partnerCards = renderCharityPartnerCards(partners);
+
+    const pastTabsHtml = pastYears.length
+      ? `<div class="ls-tabs" data-ls-tabs>
+          <div class="ls-tablist" role="tablist" aria-label="Past beneficiaries by year">
+            ${pastYears
+              .map(
+                (item, idx) =>
+                  `<button type="button" class="ls-tab" role="tab" id="past-beneficiaries-tab-${escapeHtml(String(item.year))}" aria-controls="past-beneficiaries-panel-${escapeHtml(String(item.year))}" aria-selected="${idx === 0 ? "true" : "false"}" tabindex="${idx === 0 ? "0" : "-1"}">${escapeHtml(String(item.year))}</button>`,
+              )
+              .join("")}
+          </div>
+          ${pastYears
+            .map((item, idx) => {
+              const cards = renderCharityPartnerCards(item.partners);
+              return `<div class="ls-tabpanel" role="tabpanel" id="past-beneficiaries-panel-${escapeHtml(String(item.year))}" aria-labelledby="past-beneficiaries-tab-${escapeHtml(String(item.year))}"${idx === 0 ? "" : " hidden"}>
+                <div class="charity-grid">${cards || "<p>No beneficiaries to display.</p>"}</div>
+              </div>`;
+            })
+            .join("")}
+        </div>`
+      : "";
+
+    const pastHtml = pastYears.length
+      ? `<section class="content-section ls-doc-section" id="past-beneficiaries" data-doc-section>
+          <h2>${escapeHtml(charities?.pastBeneficiariesTitle ?? "Past beneficiaries")}</h2>
+          ${charities?.pastBeneficiariesLead ? `<p class="muted">${escapeHtml(charities.pastBeneficiariesLead)}</p>` : ""}
+          ${pastTabsHtml}
+        </section>`
+      : "";
 
     const becomeHtml = mailto
       ? `<section class="content-section ls-doc-section" id="become-a-recipient" data-doc-section>
@@ -1482,6 +1519,7 @@
         ${charities?.seasonNote ? `<p class="muted">${escapeHtml(charities.seasonNote)}</p>` : ""}
         <div class="charity-grid">${partnerCards || "<p>Partner charities will be listed here.</p>"}</div>
       </section>
+      ${pastHtml}
       ${becomeHtml}`;
 
     return `
