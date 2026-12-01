@@ -1480,8 +1480,11 @@
     return (partners ?? [])
       .map((partner) => {
         const label = partner.displayUrl ?? partner.url ?? partner.name;
-        const logo = partner.logo
-          ? `<img class="charity-card-logo" src="${escapeHtml(partner.logo)}" alt="" width="72" height="72" loading="lazy" decoding="async" />`
+        const logoSrc = partner.logo
+          ? `${partner.logo}${String(partner.logo).includes("?") ? "&" : "?"}v=egpd-restored`
+          : "";
+        const logo = logoSrc
+          ? `<img class="charity-card-logo" src="${escapeHtml(logoSrc)}" alt="" width="72" height="72" loading="lazy" decoding="async" />`
           : "";
         const mission = partner.mission
           ? `<span class="charity-card-mission">${escapeHtml(partner.mission)}</span>`
