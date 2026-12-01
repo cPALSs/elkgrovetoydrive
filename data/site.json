@@ -322,6 +322,20 @@
     "seasonNote": "Toys collected at the celebration go to these partner charities that serve children in our region.",
     "partners": [
       {
+        "name": "Cosumnes Fire Department",
+        "url": "https://cosumnescsd.gov/",
+        "displayUrl": "CosumnesCSD.gov",
+        "logo": "/charities/logos/cosumnes.png",
+        "mission": "Provides fire protection and emergency medical services for Elk Grove and Galt; also runs community holiday outreach such as the Toy Project and Santa & Sirens toy collections."
+      },
+      {
+        "name": "Elk Grove PD Toy Project",
+        "url": "https://elkgrove.gov/police-programs-kids-and-teens/toy-project",
+        "displayUrl": "ElkGrove.gov/Toy-Project",
+        "logo": "/charities/logos/egpd.png",
+        "mission": "Elk Grove Police Department holiday program (with Cosumnes Fire) that collects and delivers toys to predetermined local families with children ages 1–11."
+      },
+      {
         "name": "Lac Hong Vietnamese School",
         "url": "https://lachongcenter.org/",
         "displayUrl": "LacHongCenter.org",
@@ -334,20 +348,6 @@
         "displayUrl": "MiraclesInElkGrove.com",
         "logo": "/charities/logos/miracles.png",
         "mission": "Community-led toy drive and youth support that enriches local children’s lives — collecting and distributing toys, newborn essentials, and holiday dinners for families in need in Elk Grove and Galt."
-      },
-      {
-        "name": "Elk Grove PD Toy Project",
-        "url": "https://elkgrove.gov/police-programs-kids-and-teens/toy-project",
-        "displayUrl": "ElkGrove.gov/Toy-Project",
-        "logo": "/charities/logos/egpd.png",
-        "mission": "Elk Grove Police Department holiday program (with Cosumnes Fire) that collects and delivers toys to predetermined local families with children ages 1–11."
-      },
-      {
-        "name": "Cosumnes Fire Department",
-        "url": "https://cosumnescsd.gov/",
-        "displayUrl": "CosumnesCSD.gov",
-        "logo": "/charities/logos/cosumnes.png",
-        "mission": "Provides fire protection and emergency medical services for Elk Grove and Galt; also runs community holiday outreach such as the Toy Project and Santa & Sirens toy collections."
       },
       {
         "name": "xHope",
@@ -365,11 +365,11 @@
         "year": "2025",
         "partners": [
           {
-            "name": "xHope",
-            "url": "https://xhopemissions.org/",
-            "displayUrl": "xHopeMissions.org",
-            "logo": "/charities/logos/xhope.png",
-            "mission": "Empowers vulnerable children and families in the Sacramento region with hope, love, education, and support — serving foster and adoptive families, youth aging out of care, unsheltered teens, and families in hardship."
+            "name": "Cosumnes Fire Department",
+            "url": "https://cosumnescsd.gov/",
+            "displayUrl": "CosumnesCSD.gov",
+            "logo": "/charities/logos/cosumnes.png",
+            "mission": "Provides fire protection and emergency medical services for Elk Grove and Galt; also runs community holiday outreach such as the Toy Project and Santa & Sirens toy collections."
           },
           {
             "name": "Dr. Sun Yat-sen Chinese School",
@@ -379,6 +379,13 @@
             "mission": "Part of SCIFA (Sacramento Chinese of Indochina Friendship Association): preserves language and culture for ethnic Chinese families from Southeast Asia, and runs a Chinese school plus community mutual-aid."
           },
           {
+            "name": "Lac Hong Vietnamese School",
+            "url": "https://lachongcenter.org/",
+            "displayUrl": "LacHongCenter.org",
+            "logo": "/charities/logos/lachong.png",
+            "mission": "Volunteer-run Vietnamese Parent Teacher Association (since 1988) that teaches Vietnamese language and culture to younger generations in the Sacramento area."
+          },
+          {
             "name": "Marayah Cares Foundation",
             "url": "https://marayahcaresfoundation.com/",
             "displayUrl": "MarayahCaresFoundation.com",
@@ -386,18 +393,11 @@
             "mission": "Honors Marayah’s memory by helping families facing childhood cancer costs, supporting youth through education and athletics, and protecting neglected or abused animals."
           },
           {
-            "name": "Cosumnes Fire Department",
-            "url": "https://cosumnescsd.gov/",
-            "displayUrl": "CosumnesCSD.gov",
-            "logo": "/charities/logos/cosumnes.png",
-            "mission": "Provides fire protection and emergency medical services for Elk Grove and Galt; also runs community holiday outreach such as the Toy Project and Santa & Sirens toy collections."
-          },
-          {
-            "name": "Lac Hong Vietnamese School",
-            "url": "https://lachongcenter.org/",
-            "displayUrl": "LacHongCenter.org",
-            "logo": "/charities/logos/lachong.png",
-            "mission": "Volunteer-run Vietnamese Parent Teacher Association (since 1988) that teaches Vietnamese language and culture to younger generations in the Sacramento area."
+            "name": "xHope",
+            "url": "https://xhopemissions.org/",
+            "displayUrl": "xHopeMissions.org",
+            "logo": "/charities/logos/xhope.png",
+            "mission": "Empowers vulnerable children and families in the Sacramento region with hope, love, education, and support — serving foster and adoptive families, youth aging out of care, unsheltered teens, and families in hardship."
           }
         ]
       }
