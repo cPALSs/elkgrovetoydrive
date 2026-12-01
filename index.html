@@ -128,9 +128,14 @@
         const c = site.cta;
         const ticketsHref = String(c.ticketsHref || e.eventbriteUrl || "").trim();
         const ticketsLabel = c.ticketsLabel || "Get free tickets on Eventbrite";
-        const ticketsCta = ticketsHref
-          ? `<div class="cta-row home-intro-cta"><a class="ls-btn ls-btn--primary" href="${escapeHtml(ticketsHref)}" target="_blank" rel="noopener">${escapeHtml(ticketsLabel)}</a></div>`
-          : `<div class="cta-row home-intro-cta"><a class="ls-btn ls-btn--primary" href="#" aria-disabled="true">${escapeHtml(ticketsLabel)}</a></div>`;
+        const donateHref = String(c.donateHref || "").trim();
+        const donateBtn = donateHref
+          ? `<a class="ls-btn ls-btn--secondary" href="${escapeHtml(donateHref)}" target="_blank" rel="noopener">Donate</a>`
+          : "";
+        const ticketsBtn = ticketsHref
+          ? `<a class="ls-btn ls-btn--primary" href="${escapeHtml(ticketsHref)}" target="_blank" rel="noopener">${escapeHtml(ticketsLabel)}</a>`
+          : `<a class="ls-btn ls-btn--primary" href="#" aria-disabled="true">${escapeHtml(ticketsLabel)}</a>`;
+        const ticketsCta = `<div class="cta-row home-intro-cta">${ticketsBtn}${donateBtn}</div>`;
         const main = document.getElementById("main");
         main.innerHTML = `
           <div class="home-lead">

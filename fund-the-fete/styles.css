@@ -165,19 +165,23 @@ body {
 }
 
 .sponsor-contact {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.sponsor-contact a {
+.sponsor-contact a:not(.ls-btn) {
   color: var(--text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.sponsor-contact a:hover {
+.sponsor-contact a:not(.ls-btn):hover {
   color: var(--accent);
 }
 
@@ -856,6 +860,36 @@ select {
   opacity: 0.45;
 }
 
+.slot-counter-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.slot-gifted {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.slot-completed {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2, rgba(127, 127, 127, 0.1));
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .collapsible summary {
   cursor: pointer;
   font-size: 1.25rem;
@@ -988,14 +1022,19 @@ dialog::backdrop {
   height: 24px;
   display: block;
   flex-shrink: 0;
+  /* Optical centering: wheels sit at x=9 and x=20 (midpoint 14.5 vs 12 center). */
+  transform: translateX(-2.5px);
 }
 
 .cart-badge {
   position: absolute;
   top: -2px;
   right: -2px;
-  min-width: 18px;
-  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
   padding: 0 5px;
   border-radius: 999px;
   background: var(--bg);
@@ -1003,8 +1042,12 @@ dialog::backdrop {
   color: var(--text);
   font-size: 0.6875rem;
   font-weight: 600;
-  line-height: 18px;
+  line-height: 1;
   text-align: center;
+}
+
+.cart-badge[hidden] {
+  display: none;
 }
 
 .cart-list {

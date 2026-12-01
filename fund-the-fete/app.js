@@ -79,8 +79,9 @@ function currentSponsorTier() {
 }
 
 function resolveBenefitText(text, total = sponsorTotal()) {
+  if (!text) return "";
   const tier = sponsorTierForTotal(total);
-  return text.replace(/\{tier\}/g, tier.label);
+  return String(text).replace(/\{tier\}/g, tier?.label ?? "");
 }
 
 const DEFAULT_GLOBAL_PERKS = [
@@ -95,7 +96,7 @@ function globalPerkLines(total = sponsorTotal()) {
   if (total <= 0) return [];
   return getGlobalPerks().map((p) => ({
     label: p.label,
-    text: resolveBenefitText(p.template, total),
+    text: resolveBenefitText(p.template ?? p.description ?? p.text ?? "", total),
   }));
 }
 
@@ -236,18 +237,38 @@ const state = {
   showEstimatedSponsors: false,
 };
 
-function giftMaxSlots(gift) {
+function giftTotalSlots(gift) {
   const n = Number(gift?.slots);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 1;
+}
+
+function giftClaimedSlots(gift) {
+  const n = Number(gift?.claimedSlots);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(giftTotalSlots(gift), Math.floor(n));
+}
+
+function giftMaxSlots(gift) {
+  return Math.max(0, giftTotalSlots(gift) - giftClaimedSlots(gift));
 }
 
 function giftQty(id) {
   return Math.max(0, Math.floor(Number(state.qty[id]) || 0));
 }
 
-function tierMaxSlots(tier) {
+function tierTotalSlots(tier) {
   const n = Number(tier?.slots);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : 1;
+}
+
+function tierClaimedSlots(tier) {
+  const n = Number(tier?.claimedSlots);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(tierTotalSlots(tier), Math.floor(n));
+}
+
+function tierMaxSlots(tier) {
+  return Math.max(0, tierTotalSlots(tier) - tierClaimedSlots(tier));
 }
 
 /** Traditional claimable tiers — slot counters; claimable: false would be gifts-only (unused). */
@@ -280,14 +301,26 @@ function isTierEarned(tier) {
   return tierQty(tier.min) > 0;
 }
 
-function slotCounterHtml({ qty, max, decAttr, incAttr, label, disabled }) {
+function slotCounterHtml({ qty, max, claimed = 0, decAttr, incAttr, label, disabled }) {
+  if (max <= 0) {
+    return `<div class="slot-counter-stack" onclick="event.stopPropagation()">
+      <span class="slot-completed">Completed</span>
+    </div>`;
+  }
   const atMin = qty <= 0;
   const atMax = qty >= max;
   const dis = disabled ? " disabled" : "";
-  return `<div class="slot-counter${disabled ? " slot-counter--disabled" : ""}" onclick="event.stopPropagation()">
-    <button type="button" class="slot-btn" ${decAttr}${dis}${atMin || disabled ? " disabled" : ""} aria-label="Decrease ${escapeHtml(label)}">−</button>
-    <span class="slot-value" aria-live="polite"><span class="slot-count">${qty}</span><span class="slot-max"> / ${max}</span></span>
-    <button type="button" class="slot-btn" ${incAttr}${dis}${atMax || disabled ? " disabled" : ""} aria-label="Increase ${escapeHtml(label)}">+</button>
+  const giftedHtml =
+    claimed > 0
+      ? `<span class="slot-gifted">${claimed} ${claimed === 1 ? "slot" : "slots"} gifted</span>`
+      : "";
+  return `<div class="slot-counter-stack" onclick="event.stopPropagation()">
+    <div class="slot-counter${disabled ? " slot-counter--disabled" : ""}">
+      <button type="button" class="slot-btn" ${decAttr}${dis}${atMin || disabled ? " disabled" : ""} aria-label="Decrease ${escapeHtml(label)}">−</button>
+      <span class="slot-value" aria-live="polite"><span class="slot-count">${qty}</span><span class="slot-max"> / ${max}</span></span>
+      <button type="button" class="slot-btn" ${incAttr}${dis}${atMax || disabled ? " disabled" : ""} aria-label="Increase ${escapeHtml(label)}">+</button>
+    </div>
+    ${giftedHtml}
   </div>`;
 }
 
@@ -314,10 +347,20 @@ function sumEstimatedAssigned(categories) {
     .reduce((s, g) => s + g.amount, 0);
 }
 
+function sumClaimed(categories) {
+  return (state.data?.gifts ?? [])
+    .filter((g) => categories.includes(g.category))
+    .reduce((sum, g) => sum + (Number(g.amount) || 0) * giftClaimedSlots(g), 0);
+}
+
+function claimedTierAmount() {
+  return displaySponsorTiers().reduce((s, t) => s + t.min * tierClaimedSlots(t), 0);
+}
+
 function registryFundedAmount() {
   const estimated = sumEstimatedAssigned(["registry", "secondary"]);
   if (estimated !== null) return estimated;
-  return sumEnabled(["registry"]);
+  return sumClaimed(["registry"]) + sumEnabled(["registry"]);
 }
 
 function getSponsorRules() {
@@ -804,9 +847,9 @@ function giftAmountLabel(gift) {
   }
   if (gift.amount === 0) return "Included";
   const q = giftQty(gift.id);
-  const max = giftMaxSlots(gift);
+  const total = giftTotalSlots(gift);
   if (q > 1) return `${fmt(gift.amount)} × ${q}`;
-  if (max > 1) return `${fmt(gift.amount)} / slot`;
+  if (total > 1) return `${fmt(gift.amount)} / slot`;
   return fmt(gift.amount);
 }
 
@@ -964,9 +1007,9 @@ function displaySponsorTiers() {
 
 function tierAmountLabel(tier) {
   const q = tierQty(tier.min);
-  const max = tierMaxSlots(tier);
+  const total = tierTotalSlots(tier);
   if (q > 1) return `${fmt(tier.min)} × ${q}`;
-  if (max > 1) return `${fmt(tier.min)} / slot`;
+  if (total > 1) return `${fmt(tier.min)} / slot`;
   return fmt(tier.min);
 }
 
@@ -1001,6 +1044,7 @@ function renderTierModalContent(tierMin) {
   toggleWrap.innerHTML = slotCounterHtml({
     qty: q,
     max,
+    claimed: tierClaimedSlots(tier),
     decAttr: `data-modal-tier-dec="${tier.min}"`,
     incAttr: `data-modal-tier-inc="${tier.min}"`,
     label: tier.label,
@@ -1092,6 +1136,7 @@ function renderSponsorTiers() {
       const counter = slotCounterHtml({
         qty: q,
         max,
+        claimed: tierClaimedSlots(tier),
         decAttr: `data-tier-dec="${tier.min}"`,
         incAttr: `data-tier-inc="${tier.min}"`,
         label: tier.label,
@@ -1129,7 +1174,13 @@ function coreFundingState() {
   const sponsorGap = Math.max(0, mvpCap - cashOffset);
   const estimatedCore = sumEstimatedAssigned(["core"]);
   const coreContrib =
-    estimatedCore !== null ? estimatedCore : sumEnabled(["core"]) + (state.extraCash || 0);
+    estimatedCore !== null
+      ? estimatedCore
+      : sumClaimed(["core"]) +
+        sumEnabled(["core"]) +
+        claimedTierAmount() +
+        selectedTierAmount() +
+        (state.extraCash || 0);
   const sponsorFill = Math.min(coreContrib, sponsorGap);
   const coreSurplus = coreContrib - sponsorFill;
   const remainingGap = Math.max(0, sponsorGap - sponsorFill);
@@ -1325,6 +1376,7 @@ function giftCardHtml(gift) {
             ? slotCounterHtml({
                 qty: q,
                 max,
+                claimed: giftClaimedSlots(gift),
                 decAttr: `data-gift-dec="${gift.id}"`,
                 incAttr: `data-gift-inc="${gift.id}"`,
                 label: gift.name,
@@ -1430,6 +1482,7 @@ function renderModalContent(giftId) {
     toggleWrap.innerHTML = slotCounterHtml({
       qty: q,
       max,
+      claimed: giftClaimedSlots(gift),
       decAttr: `data-modal-gift-dec="${giftId}"`,
       incAttr: `data-modal-gift-inc="${giftId}"`,
       label: gift.name,

@@ -2,13 +2,14 @@
   "eventYear": 2026,
   "source": "https://docs.google.com/spreadsheets/d/1fJLVVRiBgDUZSbyrXar15PGT3Vo-LgNLuv9B5wj3sEs/edit",
   "sourceTab": "Sponsors 26",
-  "sourceRows": "2-8, 20",
+  "sourceRows": "2-9, 15-18 (non-anonymous)",
   "tierOrder": [
     "Partner",
     "Presenting Sponsor",
     "Celebration Sponsor",
     "Volunteers Sponsor",
     "Community Sponsor",
+    "Holiday Show",
     "Chocolate Bar",
     "Friend Sponsor",
     "Sponsor",
@@ -57,27 +58,35 @@
     },
     {
       "name": "The AnnaLee Project",
-      "tier": "Chocolate Bar",
+      "tier": "Holiday Show",
       "url": "https://theannaleeproject.com/",
       "logo": "2026/the-annalee-project.png",
       "trackerName": "Annalee Almoquera",
       "trackerOrganization": "The AnnaLee Project"
     },
     {
-      "name": "Property Management Group",
-      "tier": "Friend Sponsor",
-      "url": "",
-      "logo": "",
-      "trackerName": "Heidi & Karl",
-      "trackerOrganization": "Property Management Group"
+      "name": "Bốn Mùa Vietnamese Restaurant",
+      "tier": "In-Kind Donation",
+      "url": "https://www.bonmuasac.com/",
+      "logo": "2025/bon-mua.png",
+      "trackerName": "Steve Phan",
+      "trackerOrganization": "Bốn Mùa Vietnamese Restaurant"
     },
     {
-      "name": "Celine",
+      "name": "Chason's Crab Stadium",
       "tier": "In-Kind Donation",
-      "url": "",
-      "logo": "",
-      "trackerName": "Celine",
-      "trackerOrganization": "In-kind: 10 cases of water (with delivery)"
+      "url": "https://ccstadium.com",
+      "logo": "2025/chasons-crab-stadium.png",
+      "trackerName": "Ronnie Lim / Peter Phong",
+      "trackerOrganization": "Chason's Crab Stadium"
+    },
+    {
+      "name": "Welco Supermarket",
+      "tier": "In-Kind Donation",
+      "url": "https://welcosupermarket.net/",
+      "logo": "2025/welco-supermarket.png",
+      "trackerName": "Alvin Phong",
+      "trackerOrganization": "Welco Supermarket"
     }
   ]
 }

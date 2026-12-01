@@ -192,20 +192,30 @@
     return `<a class="ls-btn ls-btn--primary ls-btn--pill site-nav-tickets-cta${href ? "" : " is-disabled"}" href="${href || "#"}" data-nav-id="tickets"${external}${disabled}>${escapeHtml(label)}</a>`;
   }
 
+  function renderNavDonateCta() {
+    const href = String(
+      cachedSite?.cta?.donateHref || "https://www.zeffy.com/en-US/donation-form/toy-drive-2026-donations"
+    ).trim();
+    return `<a class="ls-btn ls-btn--secondary ls-btn--pill site-nav-donate-cta" href="${escapeHtml(href)}" data-nav-id="donate" target="_blank" rel="noopener">Donate</a>`;
+  }
+
   function renderNav(activePage) {
     const pages = getNavPages();
     const byId = Object.fromEntries(pages.map((page) => [page.id, page]));
 
-    // Mobile drawer: left = About + Resources; right = Production + Free tickets pill.
-    // Desktop (≥880px): columns unwrap; tickets CTA stays mobile-only (hidden in CSS).
+    // Mobile drawer: top row = Free tickets + Donate pills; below = left (About + Resources) & right (Production).
+    // Desktop (≥880px): columns unwrap; CTA row stays mobile-only (hidden in CSS).
     const links = `
+      <div class="site-nav-cta-row">
+        ${renderNavTicketsCta()}
+        ${renderNavDonateCta()}
+      </div>
       <div class="site-nav-col site-nav-col-left">
         ${renderNavItem(byId.about, activePage)}
         ${renderNavItem(byId.resources, activePage)}
       </div>
       <div class="site-nav-col site-nav-col-right">
         ${renderNavItem(byId.production, activePage)}
-        ${renderNavTicketsCta()}
       </div>
     `;
 
@@ -699,8 +709,50 @@
     input.remove();
   }
 
+  const SHARE_ICON_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`;
+  const CHECK_ICON_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+  function showLightboxToast(dialog, message, durationMs = 2000) {
+    const host = dialog || document.body;
+    let toast = host.querySelector(".site-lightbox-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "site-lightbox-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      host.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    window.clearTimeout(Number(toast.dataset.toastTimer || 0));
+    toast.dataset.toastTimer = String(
+      window.setTimeout(() => {
+        toast.classList.remove("is-visible");
+        delete toast.dataset.toastTimer;
+      }, durationMs),
+    );
+  }
+
   function setShareButtonFeedback(button, label, restoreMs = 1800) {
     if (!button) return;
+    const isIcon = button.classList.contains("site-lightbox-share");
+    if (isIcon) {
+      button.innerHTML = label === "Copied!" ? CHECK_ICON_SVG : SHARE_ICON_SVG;
+      button.setAttribute("aria-label", label);
+      button.title = label;
+      const toastMsg = label === "Copied!" ? "Link copied to clipboard" : label;
+      showLightboxToast(button.closest("dialog"), toastMsg, restoreMs);
+      window.clearTimeout(Number(button.dataset.shareFeedbackTimer || 0));
+      button.dataset.shareFeedbackTimer = String(
+        window.setTimeout(() => {
+          button.innerHTML = SHARE_ICON_SVG;
+          button.setAttribute("aria-label", "Share flier");
+          button.title = "Share flier";
+          delete button.dataset.shareFeedbackTimer;
+        }, restoreMs),
+      );
+      return;
+    }
     const previous = button.dataset.shareIdleLabel || button.textContent || "Share";
     button.dataset.shareIdleLabel = previous;
     button.textContent = label;
@@ -754,12 +806,15 @@
   }
 
   function renderFlierLightboxChrome(item, container) {
+    const topBar = container?.closest("dialog")?.querySelector(".ls-lightbox-top");
+    topBar?.querySelectorAll(".site-lightbox-share").forEach((el) => el.remove());
     if (!item?.src) return;
     const shareButton = document.createElement("button");
     shareButton.type = "button";
-    shareButton.className = "ls-lightbox-action";
+    shareButton.className = "ls-lightbox-close site-lightbox-share";
     shareButton.setAttribute("aria-label", "Share flier");
-    shareButton.textContent = "Share";
+    shareButton.title = "Share flier";
+    shareButton.innerHTML = SHARE_ICON_SVG;
     shareButton.addEventListener("click", async () => {
       if (shareButton.dataset.sharing === "1") return;
       shareButton.dataset.sharing = "1";
@@ -782,7 +837,12 @@
         delete shareButton.dataset.sharing;
       }
     });
-    container.appendChild(shareButton);
+    const closeBtn = topBar?.querySelector(".ls-lightbox-close");
+    if (topBar && closeBtn) {
+      topBar.insertBefore(shareButton, closeBtn);
+    } else {
+      container.appendChild(shareButton);
+    }
   }
 
   function initFlierLightbox() {
@@ -904,6 +964,11 @@
     const href = ticketsUrl(site);
     const label = site?.cta?.ticketsNavLabel || "Free tickets";
     applyTicketsHref(document.querySelector(".site-nav-tickets-cta"), href, label);
+    const donateEl = document.querySelector(".site-nav-donate-cta");
+    const donateHref = String(site?.cta?.donateHref || "").trim();
+    if (donateEl && donateHref) {
+      donateEl.href = donateHref;
+    }
   }
 
   function initPageShell(activePage) {
