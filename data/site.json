@@ -40,6 +40,14 @@
       "src": "posters/2026.jpg?v=eventbrite-qr30",
       "alt": "10th Annual Elk Grove Toy Drive Celebration 2026 flier — Sunday, December 6 at District 56, with sponsors"
     },
+    "goal": "Our goal is 1,000 toys!",
+    "video": {
+      "src": "/assets/video/2025-highlights-hero.mp4",
+      "poster": "/assets/video/2025-highlights-hero.jpg",
+      "label": "Highlights from the 2025 celebration",
+      "watchHref": "https://www.youtube.com/watch?v=TySULjhIwPM",
+      "watchLabel": "Watch on YouTube"
+    },
     "photos": [
       {
         "src": "assets/photos/2025/celebration-santa-team.jpg",
@@ -66,7 +74,7 @@
     "sponsorsHref": "/sponsorship/#thank-you-2025",
     "sponsorLabel": "Sponsor the event",
     "sponsorHref": "/sponsorship/",
-    "ticketsLabel": "Get free tickets",
+    "ticketsLabel": "Get free event tickets",
     "ticketsNavLabel": "Free tickets",
     "ticketsHref": "/tickets/"
   },

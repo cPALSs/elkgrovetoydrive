@@ -891,11 +891,34 @@
     });
   }
 
-  function renderPhotoStrip(photos, ariaLabel) {
+  function renderPhotoStrip(photos, ariaLabel, opts = {}) {
     if (!(photos ?? []).length) return "";
     const prefix = navPrefix();
     const figures = photos
       .map((photo) => {
+        if (photo.youtubeId) {
+          const id = String(photo.youtubeId).trim();
+          const title = photo.title ?? photo.caption ?? "Festival video";
+          const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+          const embedSrc = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+          const poster = photo.poster
+            ? prefix + String(photo.poster).replace(/^\//, "")
+            : `https://i.ytimg.com/vi/${encodeURIComponent(id)}/sddefault.jpg`;
+          const vcap = photo.caption
+            ? `<figcaption>${escapeHtml(photo.caption)}</figcaption>`
+            : "";
+          return `
+      <figure class="photo-strip-item photo-strip-item--video">
+        <div class="video-embed" data-youtube-id="${escapeHtml(id)}" data-embed-src="${escapeHtml(embedSrc)}">
+          <button type="button" class="video-play" aria-label="Play ${escapeHtml(title)}">
+            <img class="video-poster" src="${escapeHtml(poster)}" alt="" loading="lazy" width="480" height="360" />
+            <span class="video-play-icon" aria-hidden="true"></span>
+          </button>
+          <a class="video-fallback-link" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        ${vcap}
+      </figure>`;
+        }
         const src = photo.src.startsWith("http")
           ? photo.src
           : prefix + photo.src.replace(/^\//, "");
@@ -910,7 +933,7 @@
       })
       .join("");
     return `
-    <div class="photo-strip" role="group" aria-label="${escapeHtml(ariaLabel ?? "Photos")}">
+    <div class="photo-strip${opts.bleed ? " photo-strip--bleed" : ""}" role="group" aria-label="${escapeHtml(ariaLabel ?? "Photos")}">
       ${figures}
     </div>`;
   }

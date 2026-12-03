@@ -76,6 +76,7 @@
         <h1>10th Annual Elk Grove Toy Drive Celebration</h1>
         <p>Sunday, December 6, 2026 · 3:30–7:30 PM · District 56, 8230 Civic Center Drive, Suite 100, Elk Grove, CA 95757</p>
         <p>Join us for the 10th anniversary Elk Grove Toy Drive Celebration! Grab your free tickets, bring a new or like-new toy for children served by local charities, and enjoy an evening of dinner, Santa photos, crafts, and a show.</p>
+        <p>Our goal is 1,000 toys!</p>
       </section>
       <div class="festival-hosts" aria-label="Hosted by">
         <p class="festival-hosts-label">Hosted by</p>
@@ -119,6 +120,7 @@
         renderPhotoStrip,
         renderHomeFlyer,
         renderHomeSponsors2026,
+        initMediaPlayers,
       } = window.ToyDriveSite;
       initPageShell("home");
       try {
@@ -140,17 +142,32 @@
         const ticketsBtn = ticketsHref
           ? `<a class="ls-btn ls-btn--primary" href="${escapeHtml(ticketsHref)}" target="_blank" rel="noopener">${escapeHtml(ticketsLabel)}</a>`
           : `<a class="ls-btn ls-btn--primary" href="#" aria-disabled="true">${escapeHtml(ticketsLabel)}</a>`;
-        const ticketsCta = `<div class="cta-row home-intro-cta">${ticketsBtn}${donateBtn}</div>`;
+        const goalHtml = h.goal ? `<p class="home-goal">${escapeHtml(h.goal)}</p>` : "";
+        const ticketsCta = `${goalHtml}<div class="cta-row home-intro-cta">${ticketsBtn}${donateBtn}</div>`;
         const main = document.getElementById("main");
+        const v = h.video || {};
+        const heroVideo = v.src
+          ? `<video class="home-hero-video" src="${escapeHtml(v.src)}"${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ""} muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>`
+          : "";
+        const watchLink = v.watchHref
+          ? `<a class="home-hero-watch" href="${escapeHtml(v.watchHref)}" target="_blank" rel="noopener"><span class="home-hero-watch-icon" aria-hidden="true"></span>${escapeHtml(v.watchLabel || "Watch with sound")}</a>`
+          : "";
         main.innerHTML = `
+          <section class="hero home-hero${heroVideo ? " home-hero--video" : ""}"${v.label ? ` aria-label="${escapeHtml(e.name)}"` : ""}>
+            ${heroVideo}
+            <div class="home-hero-scrim" aria-hidden="true"></div>
+            <div class="home-hero-inner">
+              <h1>${escapeHtml(e.name)}</h1>
+              <div class="home-hero-meta">
+                ${renderEventSummary(site)}
+                ${watchLink}
+              </div>
+            </div>
+          </section>
           <div class="home-lead">
             <div class="home-lead-copy">
-              <section class="hero">
-                <h1>${escapeHtml(e.name)}</h1>
-                ${renderEventSummary(site)}
-              </section>
-              <p class="home-intro">${escapeHtml(h.intro)}</p>
               ${ticketsCta}
+              <p class="home-intro">${escapeHtml(h.intro)}</p>
             </div>
             ${renderHomeFlyer(h.flyer)}
           </div>
@@ -166,10 +183,28 @@
                 <a class="ls-btn ls-btn--secondary" href="${escapeHtml(c.sponsorHref ?? "/sponsorship/")}">${escapeHtml(c.sponsorLabel ?? "Sponsor the event")}</a>
               </div>
             </section>
-            ${renderPhotoStrip(h.photos, "From the 2025 celebration")}
+            ${renderPhotoStrip(h.photos, "From the 2025 celebration", { bleed: true })}
             ${renderHomeSponsors2026(site.sponsorship, sponsors2026Data, service2026Data)}
           </div>
         `;
+        initMediaPlayers(main);
+        const heroVid = main.querySelector(".home-hero-video");
+        if (heroVid) {
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+          const sync = (visible) => {
+            if (reduce.matches || !visible) heroVid.pause();
+            else heroVid.play().catch(() => {});
+          };
+          let visible = true;
+          sync(visible);
+          reduce.addEventListener?.("change", () => sync(visible));
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(([entry]) => {
+              visible = entry.isIntersecting;
+              sync(visible);
+            }).observe(heroVid);
+          }
+        }
         mountFooter(site);
       } catch (err) {
         document.getElementById("main").innerHTML = `<p class="error-panel">${escapeHtml(err.message)}</p>`;

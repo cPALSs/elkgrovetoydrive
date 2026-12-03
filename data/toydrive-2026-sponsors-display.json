@@ -95,6 +95,56 @@
       "logo": "2026/welco-supermarket.png",
       "trackerName": "Alvin Phong",
       "trackerOrganization": "Welco Supermarket"
+    },
+    {
+      "name": "Duc Huong",
+      "tier": "In-Kind Donation",
+      "url": "https://duchuongsandwiches.com/",
+      "logo": "2025/duc-huong.png",
+      "trackerOrganization": "Duc Huong Sandwiches",
+      "notes": "100 sandwiches (volunteer meals) — Sponsors 26 row, Nikki WA 12/2/26. Logo shared with 2025 display."
+    },
+    {
+      "name": "Pho Xe Lua",
+      "tier": "In-Kind Donation",
+      "url": "https://phoxl.com/",
+      "logo": "2025/pho-xe-lua.png",
+      "trackerOrganization": "Pho Xe Lua",
+      "notes": "1 large tray fried rice — Sponsors 26 row, Nikki WA 12/2/26. Logo shared with 2025 display."
+    },
+    {
+      "name": "Starbucks",
+      "tier": "In-Kind Donation",
+      "url": "https://www.starbucks.com/",
+      "logo": "2025/starbucks.svg",
+      "trackerOrganization": "Starbucks",
+      "notes": "Coffee — Sponsors 26 row, Ellie WA 12/2/26. Logo shared with 2025 display."
+    },
+    {
+      "name": "Bad Bakers",
+      "tier": "In-Kind Donation",
+      "url": "https://badbakers.com",
+      "logo": "2026/bad-bakers.png",
+      "cardBg": "#111111",
+      "trackerOrganization": "Bad Bakers",
+      "notes": "Donuts — Sponsors 26 row, Ellie WA 12/2/26. White wordmark from badbakers.com header; dark plate via cardBg. Elk Grove shop: 8403 Elk Grove Blvd."
+    },
+    {
+      "name": "La Superior Mercados",
+      "tier": "In-Kind Donation",
+      "url": "https://www.lasuperiorfoods.com/",
+      "logo": "2026/la-superior.png",
+      "trackerOrganization": "La Superior Mercados",
+      "notes": "Tamales + champurrado — Sponsors 26 row, Ellie WA 12/2/26. Logo: lasuperiorfoods.com /logo.png (transparent; white outline reads on white card)."
+    },
+    {
+      "name": "Naoki Japanese Cuisine",
+      "tier": "In-Kind Donation",
+      "url": "https://naokijapanesecuisine.com/",
+      "logo": "2026/naoki.png",
+      "trackerOrganization": "Naoki Japanese Cuisine",
+      "notes": "1 large tray chicken teriyaki — Sponsors 26 row, Nikki WA 12/2/26 (Joey, friend of Nikki). Logo: naokijapanesecuisine.com header logo (gold on black; inner panel flattened to #000, trimmed); black plate via cardBg.",
+      "cardBg": "#000000"
     }
   ]
 }

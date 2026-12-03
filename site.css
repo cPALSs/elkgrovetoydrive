@@ -364,6 +364,136 @@ body.ls-nav-open {
   margin-top: 0;
 }
 
+/* ---- Home video hero (full-bleed, Krewe-style) ---- */
+body {
+  overflow-x: clip;
+}
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(26rem, 72vh, 44rem);
+  margin: -1rem calc(50% - 50vw) 1.75rem;
+  padding: 0;
+  overflow: hidden;
+  background: #1b1a17 url("/assets/video/2025-highlights-hero.jpg") center / cover no-repeat;
+  color: #fff;
+}
+
+.home-hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.home-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Clear at the top, darkening toward the bottom where the text sits */
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 8, 0.72) 0%,
+    rgba(10, 10, 8, 0.58) 30%,
+    rgba(10, 10, 8, 0.3) 55%,
+    rgba(10, 10, 8, 0.08) 75%,
+    rgba(10, 10, 8, 0) 90%
+  );
+}
+
+.home-hero .event-summary {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+.home-hero-inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem 1.25rem 1.25rem;
+}
+
+.home-hero h1 {
+  max-width: 40rem;
+  text-wrap: balance;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.home-hero .event-summary p {
+  text-wrap: balance;
+}
+
+.home-hero .event-summary,
+.home-hero .event-summary p,
+.home-hero .event-summary a {
+  color: #f7e3b0;
+}
+
+.home-hero .event-summary a:hover {
+  color: #fff;
+}
+
+.home-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+
+.home-hero-meta > .event-summary {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.home-hero-watch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+}
+
+.home-hero-watch:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.home-hero-watch-icon {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.home-hero-watch-icon::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  border-style: solid;
+  border-width: 0.22rem 0 0.22rem 0.36rem;
+  border-color: transparent transparent transparent currentColor;
+  transform: translate(-50%, -50%);
+}
+
+@media (min-width: 720px) {
+  .home-hero-inner {
+    padding: 4rem 1.25rem 1.75rem;
+  }
+}
+
 .home-lead {
   display: grid;
   gap: 1.25rem;
@@ -385,8 +515,28 @@ body.ls-nav-open {
   line-height: 1.6;
 }
 
+.home-goal {
+  margin: 1.1rem 0 0;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--accent);
+}
+
 .home-intro-cta {
   margin-top: 1rem;
+}
+
+.home-goal + .home-intro-cta {
+  margin-top: 0.75rem;
+}
+
+.home-lead-copy > .home-goal:first-child {
+  margin-top: 0;
+}
+
+.home-intro-cta + .home-intro {
+  margin-top: 1.5rem;
 }
 
 .festival-hosts {
@@ -1057,9 +1207,41 @@ body.ls-nav-open {
 }
 
 @media (min-width: 720px) {
+  /* Always a single row — one equal column per item */
   .photo-strip {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
   }
+
+  /* Break out of .page-wrap to (nearly) the full viewport, like About */
+  .photo-strip--bleed {
+    --strip-gutter: clamp(1.25rem, 4vw, 3rem);
+    margin-inline: calc(50% - 50vw + var(--strip-gutter));
+  }
+
+  .photo-strip--bleed .photo-strip-item img:not(.video-poster) {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Home: video on its own full-width row, photos side by side below */
+  .photo-strip--bleed:has(.photo-strip-item--video) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-strip--bleed .photo-strip-item--video {
+    grid-column: 1 / -1;
+  }
+
+  .photo-strip--bleed .photo-strip-item--video figcaption {
+    display: none;
+  }
+}
+
+.photo-strip-item--video .video-embed {
+  border: 0;
+  border-radius: 0;
 }
 
 .photo-strip-item {
@@ -1087,6 +1269,7 @@ body.ls-nav-open {
 
 .page-wrap--doc > .photo-strip {
   margin-top: 0.25rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 @media (min-width: 640px) {
