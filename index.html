@@ -168,6 +168,7 @@
             <div class="home-lead-copy">
               ${ticketsCta}
               <p class="home-intro">${escapeHtml(h.intro)}</p>
+              ${h.toyNote ? `<p class="home-toy-note">${escapeHtml(h.toyNote)}</p>` : ""}
             </div>
             ${renderHomeFlyer(h.flyer)}
           </div>

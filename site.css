@@ -539,6 +539,13 @@ body {
   margin-top: 1.5rem;
 }
 
+.home-toy-note {
+  margin: 1rem 0 0;
+  max-width: 42rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
 .festival-hosts {
   display: flex;
   flex-direction: column;
