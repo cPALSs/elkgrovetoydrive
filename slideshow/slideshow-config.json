@@ -19,6 +19,7 @@
     "Friend Sponsor": 1,
     "In-Kind Service": 1,
     "Sponsor": 1,
+    "Media Sponsor": 1,
     "In-Kind Donation": 1
   },
   "tierLabels": {
@@ -37,6 +38,7 @@
     "Friend Sponsor": "Friend Sponsor",
     "In-Kind Service": "In-Kind Service",
     "Sponsor": "Sponsor",
+    "Media Sponsor": "Media Sponsor",
     "In-Kind Donation": "In-Kind Donation"
   },
   "recognitions": {

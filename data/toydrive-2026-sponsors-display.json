@@ -13,6 +13,7 @@
     "Chocolate Bar",
     "Friend Sponsor",
     "Sponsor",
+    "Media Sponsor",
     "In-Kind Donation"
   ],
   "sponsors": [
@@ -171,6 +172,14 @@
       "trackerName": "Jonathan Lam",
       "trackerOrganization": "Pegasus Bakery & Café",
       "notes": "~60 pastries for volunteers — Nikki WA 12/4/26 (Jonathan Lam). Logo: 150px (largest public copy found: IG avatar / LSS list); swap if a higher-res file arrives."
+    },
+    {
+      "name": "Russian American Media",
+      "tier": "Media Sponsor",
+      "url": "https://www.russianamericanmedia.com",
+      "logo": "2026/russian-american-media.jpg",
+      "trackerOrganization": "Russian American Media",
+      "notes": "Media Sponsor (new tier, Bao 2026-12-04): RAM (Sergey Ivannikov; intro via Aaron/AFG). Nikki WA 12/4 posted logo for flyer; support assumed to be media/promotion (~500K followers per Nikki 12/3). On flyer in the in-kind service row."
     }
   ]
 }
