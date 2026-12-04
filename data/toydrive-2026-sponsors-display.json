@@ -145,6 +145,30 @@
       "trackerOrganization": "Naoki Japanese Cuisine",
       "notes": "1 large tray chicken teriyaki — Sponsors 26 row, Nikki WA 12/2/26 (Joey, friend of Nikki). Logo: naokijapanesecuisine.com header logo (gold on black; inner panel flattened to #000, trimmed); black plate via cardBg.",
       "cardBg": "#000000"
+    },
+    {
+      "name": "18 Grams Coffee & Tea",
+      "tier": "Community Sponsor",
+      "logo": "2026/18-grams.jpg",
+      "trackerName": "Danny Chuong",
+      "trackerOrganization": "18 Grams Coffee & Tea",
+      "notes": "$1,000 — Nikki WA 12/4/26 (Danny Chuong). Tier = Community by amount (= Parkwest). Logo: Coffee + Tea lockup Danny sent via Nikki (website logo is the separate 'Coffee Roasters' line — not used)."
+    },
+    {
+      "name": "Lollibowl",
+      "tier": "In-Kind Donation",
+      "logo": "2026/lollibowl-lollicup.png",
+      "trackerOrganization": "Lollibowl",
+      "notes": "Trays of fried rice + chow mein — Nikki WA 12/4/26. Logo: official Lollibowl_Lollicup_Logo_Version2.jpg (2560px) from lollibowlsac.com, split and stacked. Not yet on Sponsors 26 tab.",
+      "url": "https://lollibowlsac.com"
+    },
+    {
+      "name": "Pegasus Bakery & Café",
+      "tier": "In-Kind Donation",
+      "logo": "2026/pegasus-bakery.jpg",
+      "trackerName": "Jonathan Lam",
+      "trackerOrganization": "Pegasus Bakery & Café",
+      "notes": "~60 pastries for volunteers — Nikki WA 12/4/26 (Jonathan Lam). Logo: 150px (largest public copy found: IG avatar / LSS list); swap if a higher-res file arrives."
     }
   ]
 }
