@@ -44,7 +44,8 @@
       "tier": "In-Kind Service",
       "url": "https://hellosunshinesaccollectivel.com/",
       "logo": "2026/hello-sunshine-sac-collective.jpg",
-      "notes": "Hosting the fashion show — Ellie WA 11/28/26 asked for logo on flier. Logo: Drive 'Hello Sunshine Sac Collective (150x150).jpg'."
+      "notes": "Hosting the fashion show — Ellie WA 11/28/26 asked for logo on flier. Logo: Drive 'Hello Sunshine Sac Collective (150x150).jpg'. cardBg #F7E1B8 = logo's cream edge (Bao 12/4).",
+      "cardBg": "#F7E1B8"
     },
     {
       "name": "Lazzarini, Whiteford & Young, LLP",
