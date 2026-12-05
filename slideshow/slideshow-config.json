@@ -20,7 +20,8 @@
     "In-Kind Service": 1,
     "Sponsor": 1,
     "Media Sponsor": 1,
-    "In-Kind Donation": 1
+    "In-Kind Donation": 1,
+    "Raffle Donor": 1
   },
   "tierLabels": {
     "Title": "Title Sponsor",
@@ -39,7 +40,8 @@
     "In-Kind Service": "In-Kind Service",
     "Sponsor": "Sponsor",
     "Media Sponsor": "Media Sponsor",
-    "In-Kind Donation": "In-Kind Donation"
+    "In-Kind Donation": "In-Kind Donation",
+    "Raffle Donor": "Raffle Prize Donor"
   },
   "recognitions": {
     "American Furniture Galleries": "Jimmy H. Phan & Aaron Copeland",
@@ -52,6 +54,19 @@
     "HEART": "Ellie King",
     "Lazzarini, Whiteford & Young, LLP": "Kenrick W. Young",
     "Nikki Win Team": "Nikki Nguyen",
-    "TotalCare Property Services": "Ellie King"
+    "TotalCare Property Services": "Ellie King",
+    "Bestline Business Funding": "Rick Cohen",
+    "Welco Supermarket": "Alvin Phong",
+    "Chason's Crab Stadium": "Ronnie Lim & Peter Phong",
+    "Asian American Business Club": "Peter Phong",
+    "Hook & Reel": "Peter Phong",
+    "Pegasus Bakery & Café": "Jonathan Lam",
+    "Bốn Mùa Vietnamese Restaurant": "Steve Phan",
+    "Tido Financial": "Tido Hoang",
+    "Pho Xe Lua": "Tina Nguyen",
+    "Pho Mi Amor": "Tido & Giang",
+    "18 Grams Coffee & Tea": "Danny Chuong",
+    "Restoration Health Center": "Dr. Anthony Saechao",
+    "CrossCountry Mortgage (Kevin P. Nguyen Team)": "Kevin P. Nguyen"
   }
 }

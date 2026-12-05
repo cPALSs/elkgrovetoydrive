@@ -13,7 +13,8 @@
     "Chocolate Bar",
     "Friend Sponsor",
     "Sponsor",
-    "In-Kind Donation"
+    "In-Kind Donation",
+    "Raffle Donor"
   ],
   "sponsors": [
     {
@@ -244,6 +245,14 @@
       "trackerOrganization": "Republic Services"
     },
     {
+      "name": "Champion Design Print & Ship",
+      "tier": "In-Kind Donation",
+      "url": "https://www.championprints.com/",
+      "logo": "2026/champion-design-print-ship.png",
+      "trackerName": "Sang",
+      "trackerOrganization": "Champion Design Print & Ship"
+    },
+    {
       "name": "Bestline Business Funding",
       "tier": "Community Sponsor",
       "url": "https://bestlinefunding.com",
@@ -251,6 +260,21 @@
       "trackerName": "Rick Cohen",
       "trackerOrganization": "Best Line Funding",
       "notes": "$500 craft sponsor — Sponsors 26 row 12; Nikki email 12/4/26 (fwd logo from Rick Cohen). Tier = Community by amount (= VACOS)."
+    },
+    {
+      "name": "Restoration Health Center",
+      "tier": "Raffle Donor",
+      "url": "https://restorationhealthcenters.com/",
+      "logo": "2026/restoration-health-center.png",
+      "trackerName": "Anthony Saechao",
+      "trackerOrganization": "Restoration Health"
+    },
+    {
+      "name": "Roo Services",
+      "tier": "Raffle Donor",
+      "url": null,
+      "logo": null,
+      "trackerOrganization": "Roo Services"
     }
   ]
 }
