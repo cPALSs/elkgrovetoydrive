@@ -230,11 +230,10 @@
       "trackerOrganization": "INOVA"
     },
     {
-      "name": "Bizlink Alliance",
+      "name": "BizLink Alliance Networking Group",
       "tier": "In-Kind Donation",
       "url": "https://www.bizlinkalliance.com/",
-      "logo": "2026/bizlink-alliance.jpg",
-      "cardBg": "#000000",
+      "logo": "2026/bizlink-alliance.png",
       "trackerOrganization": "Bizlink Alliance Networking Group"
     },
     {
@@ -242,7 +241,6 @@
       "tier": "In-Kind Donation",
       "url": "https://www.republicservices.com/",
       "logo": "2026/republic-services.png",
-      "cardBg": "#000000",
       "trackerOrganization": "Republic Services"
     },
     {
