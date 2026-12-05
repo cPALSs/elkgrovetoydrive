@@ -109,8 +109,8 @@
 
     const entries = rawSponsors.map((sp, idx) => {
       const tier = sp.tier || "Sponsor";
-      const impressions = Math.max(1, Number(tierImpressions[tier]) || defaultImpressions);
-      const tierLabel = tierLabels[tier] || tier;
+      const impressions = Math.max(1, Number(sp.slideImpressions) || Number(tierImpressions[tier]) || defaultImpressions); // per-sponsor override
+      const tierLabel = sp.slideTierLabel || tierLabels[tier] || tier; // per-sponsor slide label override (e.g. Printing Sponsor)
       const recognition = sp.recognition || recognitions[sp.name] || "";
       return {
         id: `${idx}-${sp.name}`,
