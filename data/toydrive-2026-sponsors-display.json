@@ -13,7 +13,6 @@
     "Chocolate Bar",
     "Friend Sponsor",
     "Sponsor",
-    "Media Sponsor",
     "In-Kind Donation"
   ],
   "sponsors": [
@@ -174,12 +173,40 @@
       "notes": "~60 pastries for volunteers — Nikki WA 12/4/26 (Jonathan Lam). Logo: 500px round PNG from Pegasus's site CDN (Artboard 1), Bao 12/4."
     },
     {
-      "name": "Russian American Media",
-      "tier": "Media Sponsor",
-      "url": "https://www.russianamericanmedia.com",
-      "logo": "2026/russian-american-media.jpg",
-      "trackerOrganization": "Russian American Media",
-      "notes": "Media Sponsor (new tier, Bao 2026-12-04): RAM (contact Sergey, likely Sergey Ivannikov; intro via Aaron/AFG). Nikki WA 12/4 posted logo for flyer; support assumed to be media/promotion (~500K followers per Nikki 12/3). On flyer in the in-kind service row."
+      "name": "Tido Financial",
+      "tier": "Friend Sponsor",
+      "url": null,
+      "logo": "2026/tido-financial.png",
+      "trackerName": "Tido Hoang",
+      "trackerOrganization": "Tido Financial",
+      "notes": "$200 raffle gift — Sponsors 26 row 13. On flier under the legacy rule (Bao 12/4/26). Logo from eglny 2025."
+    },
+    {
+      "name": "Pho Mi Amor",
+      "tier": "In-Kind Donation",
+      "url": null,
+      "logo": "2026/pho-mi-amor.jpg",
+      "trackerName": "Tido & Giang",
+      "trackerOrganization": "Noodle Amor / Pho Mi Amor",
+      "notes": "100 egg rolls — Food Sponsor 2026 tab. Nikki posted logo in WA 12/4/26 (Bao confirmed). Logo from eglny 2026."
+    },
+    {
+      "name": "Ju Hachi Japanese Cuisine",
+      "tier": "In-Kind Donation",
+      "url": "https://juhachirestaurant.com/",
+      "logo": "2026/ju-hachi.png",
+      "trackerName": "Doung Voong",
+      "trackerOrganization": "Juhachi",
+      "notes": "1 large tray teriyaki chicken — Food Sponsor 2026 tab. Nikki posted logo in WA 12/4/26 (Bao confirmed). Logo: juhachirestaurant.com logo-website2.png (500px)."
+    },
+    {
+      "name": "Bestline Business Funding",
+      "tier": "Community Sponsor",
+      "url": "https://bestlinefunding.com",
+      "logo": "2026/bestline-business-funding.png",
+      "trackerName": "Rick Cohen",
+      "trackerOrganization": "Best Line Funding",
+      "notes": "$500 craft sponsor — Sponsors 26 row 12; Nikki email 12/4/26 (fwd logo from Rick Cohen). Tier = Community by amount (= VACOS)."
     }
   ]
 }
