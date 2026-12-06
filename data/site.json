@@ -41,7 +41,7 @@
       "alt": "10th Annual Elk Grove Toy Drive Celebration 2026 flier — Sunday, December 6 at District 56, with sponsors"
     },
     "goal": "Our goal is 1,000 toys!",
-    "toyNote": "Please bring an unwrapped toy with a suggested $20 value.",
+    "toyNote": "Free admission tickets are required. Please bring an unwrapped toy with a suggested $20 value.",
     "video": {
       "src": "/assets/video/2025-highlights-hero.mp4",
       "poster": "/assets/video/2025-highlights-hero.jpg",
@@ -417,6 +417,32 @@
       "email": "contact@elkgrovetoydrive.com",
       "emailSubject": "Toy Drive recipient charity interest"
     }
+  },
+  "production": {
+    "headline": "Production",
+    "lead": "Team, volunteering, sponsorship, and Fund the Fete — the tools that build the celebration.",
+    "links": [
+      {
+        "title": "Team",
+        "body": "Meet the chairs, co-host, and support team — and the director roles under each lane.",
+        "href": "/team/"
+      },
+      {
+        "title": "Volunteering",
+        "body": "Sign up to help on Sunday, December 6 at District 56.",
+        "href": "/volunteer/"
+      },
+      {
+        "title": "Sponsorship",
+        "body": "Partner with the 2026 celebration — sponsorship packet and thanks to our sponsors.",
+        "href": "/sponsorship/"
+      },
+      {
+        "title": "Fund the Fete",
+        "body": "Sponsor gift registry and tiers that fund the evening's hospitality.",
+        "href": "/fund-the-fete/"
+      }
+    ]
   },
   "resources": {
     "headline": "Resources",
