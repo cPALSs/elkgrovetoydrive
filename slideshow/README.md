@@ -66,7 +66,7 @@ Dinner is served by wristband code. This follows section 6, "Food service priori
 | 1st | Sponsors | Sponsor lanyard |
 | 2nd | Registered guests who brought toys | Wristbands RT1, RT2, RT3… |
 | 3rd | Unregistered guests who brought toys | Wristbands T1, T2, T3… |
-| 4th | Everyone else | NR / NT |
+| 4th | Everyone else, including registered guests without a toy | NR / NT |
 
 **What the box shows.** RT and T are called in blocks of 20. The box says, for example, "NOW SERVING FOOD FOR · Wristbands · **RT 1–40**", and each call stays open to the groups called before it:
 - RT calls add "Sponsors welcome as well".
@@ -76,9 +76,9 @@ Dinner is served by wristband code. This follows section 6, "Food service priori
 
 Ellie approved this wording (12/5/26, via Bao). Check with her before changing it.
 
-**Open questions:**
-- Nikki's checklist still has "Confirm food priority for registered guests who did not bring a toy" open.
-- Per Peter (relayed by Ellie, 12/4), VIPs may have a separate buffet line.
+**Settled (Bao, 12/5/26):**
+- Registered guests who did not bring a toy are part of "Everyone".
+- VIPs: ushers direct them to their buffet as needed. The box only shows that sponsors go first and has no separate VIP line.
 
 **Operator controls.** There are no keyboard shortcuts for the dinner line, because no one would remember them (Bao, 12/5). The only control is the **Dinner line** button in the control bar. Clicking it opens a small window and pauses the slideshow. The window has:
 - one button per group
