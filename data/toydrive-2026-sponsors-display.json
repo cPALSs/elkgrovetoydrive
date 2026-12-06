@@ -13,8 +13,8 @@
     "Chocolate Bar",
     "Friend Sponsor",
     "Sponsor",
-    "In-Kind Donation",
-    "Raffle Donor"
+    "Raffle Donor",
+    "In-Kind Donation"
   ],
   "sponsors": [
     {
@@ -83,7 +83,7 @@
     },
     {
       "name": "Chason's Crab Stadium",
-      "tier": "In-Kind Donation",
+      "tier": "Raffle Donor",
       "url": "https://ccstadium.com",
       "logo": "2025/chasons-crab-stadium.png",
       "slideLogoScale": 0.84,
@@ -92,7 +92,7 @@
     },
     {
       "name": "Asian American Business Club",
-      "tier": "In-Kind Donation",
+      "tier": "Raffle Donor",
       "url": "https://aabcsacramento.com/",
       "logo": "2026/aabc.png",
       "trackerName": "Peter Phong",
@@ -100,7 +100,7 @@
     },
     {
       "name": "Hook & Reel",
-      "tier": "In-Kind Donation",
+      "tier": "Raffle Donor",
       "url": "https://www.hookandreel.com/",
       "logo": "2025/hook-and-reel.png",
       "slideLogoScale": 0.78,
@@ -243,7 +243,7 @@
     },
     {
       "name": "Inova Transformation Center",
-      "tier": "In-Kind Donation",
+      "tier": "Raffle Donor",
       "url": "https://www.instagram.com/inova_tc/",
       "logo": "2026/inova-transformation-center.png",
       "trackerOrganization": "INOVA"
