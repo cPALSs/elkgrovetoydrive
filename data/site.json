@@ -43,10 +43,14 @@
     "goal": "Our goal is 1,000 toys!",
     "toyNote": "Free admission tickets are required. Please bring an unwrapped toy with a suggested $20 value.",
     "video": {
-      "src": "/assets/video/2025-highlights-hero.mp4",
+      "src": "/assets/video/2025-highlights-hero-480.mp4",
+      "sources": [
+        { "src": "/assets/video/2025-highlights-hero-720.mp4", "media": "(min-width: 768px)" },
+        { "src": "/assets/video/2025-highlights-hero-480.mp4" }
+      ],
       "poster": "/assets/video/2025-highlights-hero.jpg",
       "label": "Highlights from the 2025 celebration",
-      "watchHref": "https://www.youtube.com/watch?v=TySULjhIwPM",
+      "watchHref": "https://www.youtube.com/watch?v=ILw8RkmHHyM",
       "watchLabel": "Watch on YouTube"
     },
     "photos": [
@@ -494,7 +498,7 @@
     "videos": [
       {
         "year": 2025,
-        "youtubeId": "TySULjhIwPM",
+        "youtubeId": "ILw8RkmHHyM",
         "title": "Highlights — 9th Annual Christmas Toy Drive & Celebration (2025)"
       },
       {

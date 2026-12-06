@@ -146,8 +146,12 @@
         const ticketsCta = `${goalHtml}<div class="cta-row home-intro-cta">${ticketsBtn}${donateBtn}</div>`;
         const main = document.getElementById("main");
         const v = h.video || {};
-        const heroVideo = v.src
-          ? `<video class="home-hero-video" src="${escapeHtml(v.src)}"${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ""} muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>`
+        // Resolution by screen: <source media> picks the first match at load (720p on wide screens, 480p on phones).
+        const heroSources = Array.isArray(v.sources) && v.sources.length
+          ? v.sources.map((s) => `<source src="${escapeHtml(s.src)}" type="video/mp4"${s.media ? ` media="${escapeHtml(s.media)}"` : ""}>`).join("")
+          : "";
+        const heroVideo = v.src || heroSources
+          ? `<video class="home-hero-video"${heroSources ? "" : ` src="${escapeHtml(v.src)}"`}${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ""} muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1">${heroSources}</video>`
           : "";
         const watchLink = v.watchHref
           ? `<a class="home-hero-watch" href="${escapeHtml(v.watchHref)}" target="_blank" rel="noopener"><span class="home-hero-watch-icon" aria-hidden="true"></span>${escapeHtml(v.watchLabel || "Watch with sound")}</a>`
