@@ -86,6 +86,7 @@
       "tier": "In-Kind Donation",
       "url": "https://ccstadium.com",
       "logo": "2025/chasons-crab-stadium.png",
+      "slideLogoScale": 0.84,
       "trackerName": "Ronnie Lim / Peter Phong",
       "trackerOrganization": "Chason's Crab Stadium"
     },
@@ -102,6 +103,7 @@
       "tier": "In-Kind Donation",
       "url": "https://www.hookandreel.com/",
       "logo": "2025/hook-and-reel.png",
+      "slideLogoScale": 0.78,
       "trackerName": "Peter Phong",
       "trackerOrganization": "Hook & Reel"
     },
@@ -118,6 +120,7 @@
       "tier": "In-Kind Donation",
       "url": "https://duchuongsandwiches.com/",
       "logo": "2025/duc-huong.png",
+      "slideLogoScale": 0.88,
       "trackerOrganization": "Duc Huong Sandwiches",
       "notes": "100 sandwiches (volunteer meals) — Sponsors 26 row, Nikki WA 12/2/26. Logo shared with 2025 display."
     },
@@ -222,6 +225,21 @@
       "url": "https://www.firewings.com/",
       "logo": "2026/fire-wings.png",
       "trackerOrganization": "Fire Wings"
+    },
+    {
+      "name": "Bánh Mì House",
+      "tier": "In-Kind Donation",
+      "url": "https://banhmihousesac.com/",
+      "logo": "2026/banh-mi-house.png",
+      "slideLogoScale": 0.86,
+      "trackerOrganization": "Bánh Mì House"
+    },
+    {
+      "name": "Saigon Ơi",
+      "tier": "In-Kind Donation",
+      "url": "https://saigonoisac.com/",
+      "logo": "2026/saigon-oi.png",
+      "trackerOrganization": "Saigon Ơi"
     },
     {
       "name": "Inova Transformation Center",

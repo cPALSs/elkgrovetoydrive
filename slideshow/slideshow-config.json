@@ -68,5 +68,11 @@
     "18 Grams Coffee & Tea": "Danny Chuong",
     "Restoration Health Center": "Dr. Anthony Saechao",
     "CrossCountry Mortgage (Kevin P. Nguyen Team)": "Kevin P. Nguyen"
+  },
+  "foodLine": {
+    "enabled": true,
+    "stepSize": 20,
+    "standbyText": "Dinner line opens at 5:30 PM",
+    "maxNumber": null
   }
 }

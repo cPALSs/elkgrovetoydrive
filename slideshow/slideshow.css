@@ -139,6 +139,13 @@ body.cursor-hidden {
   height: 80%;
 }
 
+/* Per-sponsor slideLogoScale (JSON) — overrides the default / wide sizing */
+.sponsor-logo-wrap.has-scale img,
+.sponsor-logo-wrap.has-scale .sponsor-logo-plate {
+  width: calc(100% * var(--logo-scale));
+  height: calc(100% * var(--logo-scale));
+}
+
 .sponsor-logo-plate {
   max-width: 92%;
   max-height: 92%;
@@ -547,3 +554,112 @@ body.cursor-hidden {
   text-overflow: ellipsis;
   margin-top: 2px;
 }
+
+/* Static dinner-line "boarding" box — below the host logos (food-line.js) */
+.food-line {
+  position: absolute;
+  top: 58.5%;
+  left: 34%;
+  transform: translateX(-50%);
+  width: 23cqw;
+  padding: 1.4cqh 1.2cqw 1.6cqh;
+  background: #ffffff;
+  border: 0.55cqh solid var(--ss-gold);
+  border-radius: 2.4cqh;
+  box-shadow: 0 1.2cqh 3cqh rgba(40, 4, 8, 0.45);
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+}
+.food-line[hidden] { display: none; }
+.food-line-label {
+  font-size: 2.2cqh;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--ss-tier-red);
+}
+.food-line-main {
+  margin-top: 0.4cqh;
+  font-size: 5.3cqh;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--ss-ink-dark);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.food-line-sub {
+  margin-top: 0.6cqh;
+  font-size: 2.1cqh;
+  font-weight: 600;
+  color: var(--ss-recognition-ink);
+}
+.food-line-unit {
+  display: block;
+  font-size: 4.2cqh;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.food-line.is-numbered .food-line-main { font-size: 8.4cqh; }
+.food-line.is-standby .food-line-main { font-size: 5.6cqh; color: var(--ss-tier-red); }
+.food-line.is-pulse { animation: food-pulse 1.1s ease-out 3; }
+@keyframes food-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(244, 212, 124, 0.95), 0 1.2cqh 3cqh rgba(40, 4, 8, 0.45); }
+  100% { box-shadow: 0 0 0 3cqh rgba(244, 212, 124, 0), 0 1.2cqh 3cqh rgba(40, 4, 8, 0.45); }
+}
+
+/* Dinner-line control modal (food-line.js) — opened from the one "Dinner line" HUD button */
+.food-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 6, 8, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+.food-modal-backdrop[hidden] { display: none; }
+.food-modal {
+  width: min(520px, 92vw);
+  background: #fffdf7;
+  color: var(--ss-ink-dark);
+  border: 3px solid var(--ss-gold);
+  border-radius: 18px;
+  padding: 18px 22px 16px;
+  font-family: var(--ss-font);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.food-modal-head { display: flex; align-items: center; justify-content: space-between; }
+.food-modal-head h2 { margin: 0; font-size: 1.35rem; color: var(--ss-tier-red); }
+.food-modal-x {
+  appearance: none; border: 0; background: none; font-size: 1.8rem; line-height: 1;
+  color: #666; cursor: pointer; padding: 0 4px;
+}
+.food-modal-now {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #f6efe0;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.food-modal-now-label { font-size: 0.8rem; font-weight: 600; color: #6b5a3a; text-transform: uppercase; letter-spacing: 0.06em; }
+.food-modal-now strong { font-size: 1.2rem; }
+.food-modal-groups { margin-top: 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.food-modal-group {
+  appearance: none; border: 1.5px solid #d9cba8; background: #fff; color: var(--ss-ink-dark);
+  font-family: var(--ss-font); font-weight: 700; font-size: 0.82rem; line-height: 1.2;
+  padding: 10px 4px; border-radius: 10px; cursor: pointer;
+}
+.food-modal-group:hover { background: #fbf4e2; }
+.food-modal-group.is-current { background: var(--ss-tier-red); border-color: var(--ss-tier-red); color: #fff; }
+.food-modal-range { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
+.food-modal-range[hidden] { display: none; }
+.food-modal-range-text { flex: 1; text-align: center; font-size: 1.9rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.food-modal-step {
+  appearance: none; border: 1.5px solid #d9cba8; background: #fff; font-family: var(--ss-font);
+  font-weight: 800; font-size: 1.05rem; padding: 10px 16px; border-radius: 10px; cursor: pointer; min-width: 74px;
+}
+.food-modal-step--go { background: var(--ss-gold); border-color: var(--ss-gold); color: #3a0b0e; }
+.food-modal-step:disabled { opacity: 0.4; cursor: default; }
+.food-modal-foot { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
+.food-modal-toggle { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.food-modal-keys { color: #7a7a7a; font-size: 0.76rem; }
+#btn-food { white-space: nowrap; }

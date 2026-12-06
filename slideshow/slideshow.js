@@ -120,6 +120,7 @@
         caption: sp.caption || "",
         recognition,
         cardBg: sp.cardBg || "",
+        logoScale: Number(sp.slideLogoScale) || 0, // per-sponsor shrink for tight-cropped logos that hit the circle edge
         logoUrl: resolveLogoUrl(sp.logo, bust),
         weight: impressions,
         currentWeight: 0,
@@ -147,6 +148,7 @@
         recognition: best.recognition,
         caption: best.caption,
         cardBg: best.cardBg,
+        logoScale: best.logoScale,
         logoUrl: best.logoUrl,
         label: `${best.name} (${best.tierLabel})`,
       });
@@ -180,8 +182,12 @@
     // Logo sponsors: caption goes below the tier/recognition lines instead.
     const bottomCaption = slide.logoUrl && slide.caption;
 
+    const scaleStyle = slide.logoScale
+      ? ` style="--logo-scale:${Math.min(1, Math.max(0.3, slide.logoScale))}"`
+      : "";
+
     return `
-      <div class="${wrapClass}">
+      <div class="${wrapClass}${slide.logoScale ? " has-scale" : ""}"${scaleStyle}>
         ${visualHtml}
       </div>
       <div class="sponsor-tier">${escapeHtml(slide.tierLabel)}</div>
@@ -316,6 +322,13 @@
     }
     revealHud();
   }
+
+  // Hook for food-line.js: its modal pauses the slideshow and resumes it on close.
+  window.slideshowControl = {
+    isPaused: () => isPaused,
+    pause: () => { if (!isPaused) togglePause(); },
+    resume: () => { if (isPaused) togglePause(); },
+  };
 
   function toggleFullscreen() {
     if (!document.fullscreenElement) {

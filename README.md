@@ -75,3 +75,7 @@ git add -A && git commit -m "Update elkgrovetoydrive.com site" && git push
 ## Launch
 
 See [`ElkGroveToyDrive Website - Launch Checklist.md`](../../../Programs/Toy%20Drive/2026/Marketing/ElkGroveToyDrive%20Website%20-%20Launch%20Checklist.md).
+
+## Sponsor slideshow
+
+`/slideshow/` — event-day sponsor loop + dinner-line box. Update notes: [`slideshow/README.md`](slideshow/README.md).

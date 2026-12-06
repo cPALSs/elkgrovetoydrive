@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Sponsor Slideshow — 10th Annual Elk Grove Toy Drive Celebration</title>
   <link rel="stylesheet" href="../vendor/lsds/fonts/metropolis.css" />
-  <link rel="stylesheet" href="slideshow.css" />
+  <link rel="stylesheet" href="slideshow.css?v=food6" />
 </head>
 <body>
   <main id="viewport" class="viewport" aria-live="polite" aria-label="Toy Drive 2026 Sponsor Slideshow">
@@ -27,6 +27,13 @@
           <img src="../assets/hosts/nvcc.png" alt="NorCal Vietnamese Chamber of Commerce (NVCC)" />
         </div>
       </div>
+
+      <!-- Static dinner-line "boarding" box below the host logos (food-line.js) -->
+      <section id="food-line" class="food-line" aria-live="polite" hidden>
+        <div class="food-line-label" id="food-line-label">Dinner line</div>
+        <div class="food-line-main" id="food-line-main">Coming up</div>
+        <div class="food-line-sub" id="food-line-sub"></div>
+      </section>
 
       <!-- Crossfading sponsor content inside the white ornament circle -->
       <div id="slide-layer-a" class="ornament-layer" aria-hidden="true"></div>
@@ -73,11 +80,36 @@
       <span id="hud-label" class="hud-meta hud-meta--dim"></span>
     </div>
     <div class="hud-right">
+      <button id="btn-food" type="button" class="hud-btn hud-btn--primary" title="Dinner line controls">Dinner line</button>
       <button id="btn-reload" type="button" class="hud-btn" title="Reload sponsor data (R)">Reload</button>
       <button id="btn-fullscreen" type="button" class="hud-btn" title="Toggle Fullscreen (F)">Fullscreen</button>
     </div>
   </aside>
 
-  <script src="slideshow.js?v=printing2" defer></script>
+  <!-- Dinner-line control modal (food-line.js). Opening it pauses the slideshow. -->
+  <div id="food-modal-backdrop" class="food-modal-backdrop" hidden>
+    <div id="food-modal" class="food-modal" role="dialog" aria-modal="true" aria-labelledby="food-modal-title">
+      <div class="food-modal-head">
+        <h2 id="food-modal-title">Dinner line</h2>
+        <button id="food-modal-close" type="button" class="food-modal-x" aria-label="Close and resume slideshow">&times;</button>
+      </div>
+      <div class="food-modal-now">
+        <span class="food-modal-now-label">On screen now</span>
+        <strong id="food-modal-now"></strong>
+      </div>
+      <div class="food-modal-groups" id="food-modal-groups"></div>
+      <div class="food-modal-range" id="food-modal-range">
+        <button type="button" class="food-modal-step" id="food-modal-less">−</button>
+        <div class="food-modal-range-text" id="food-modal-range-text"></div>
+        <button type="button" class="food-modal-step food-modal-step--go" id="food-modal-more">+</button>
+      </div>
+      <div class="food-modal-foot">
+        <label class="food-modal-toggle"><input type="checkbox" id="food-modal-show" /> Show box on screen</label>
+      </div>
+    </div>
+  </div>
+
+  <script src="slideshow.js?v=food5" defer></script>
+  <script src="food-line.js?v=food6" defer></script>
 </body>
 </html>
