@@ -74,6 +74,8 @@ Dinner is served by wristband code. This follows section 6, "Food service priori
 - The final "Everyone" call says all guests are welcome.
 - Before dinner starts, the box shows "Coming up" with "Dinner line opens at 5:30 PM".
 
+Ellie approved this wording (12/5/26, via Bao). Check with her before changing it.
+
 **Open questions:**
 - Nikki's checklist still has "Confirm food priority for registered guests who did not bring a toy" open.
 - Per Peter (relayed by Ellie, 12/4), VIPs may have a separate buffet line.
