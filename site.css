@@ -2289,7 +2289,7 @@ a.co-chair-name {
 }
 .home-thanks { font-weight: 600; }
 .santa-photo-card { position: relative; }
-.santa-photo-card .santa-photo-badge { margin-bottom: 0.5rem; }
+.santa-photo-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; } /* badge sits right of the title (Bao 12/6/26) */
 .santa-photo-card h3 { margin: 0 0 0.2rem; }
 .santa-photo-by { margin: 0 0 0.5rem; font-weight: 600; opacity: 0.8; }
 .site-notice-dialog .ls-dialog-body p { margin: 0 0 0.6rem; }

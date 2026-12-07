@@ -1691,8 +1691,7 @@
           .map(
             (c) => `
           <a class="resource-card santa-photo-card" href="${escapeHtml(c.href)}" target="_blank" rel="noopener noreferrer">
-            ${c.badge ? `<span class="ls-chip santa-photo-badge">${escapeHtml(c.badge)}</span>` : ""}
-            <h3>${escapeHtml(c.title)}</h3>
+            <h3 class="santa-photo-title">${escapeHtml(c.title)}${c.badge ? ` <span class="ls-chip santa-photo-badge">${escapeHtml(c.badge)}</span>` : ""}</h3>
             ${c.by ? `<p class="santa-photo-by">by ${escapeHtml(c.by)}</p>` : ""}
             ${c.body ? `<p>${escapeHtml(c.body)}</p>` : ""}
           </a>`,
