@@ -83,7 +83,7 @@
           })
           .join("");
         const contactEmail = v.contactEmail || "contact@elkgrovetoydrive.com";
-        const partnersHtml = renderHomeVolunteerPartners2026(volunteerPartnersData, { docSection: true });
+        const partnersHtml = renderHomeVolunteerPartners2026(volunteerPartnersData, { docSection: true, showCta: true });
         const tocItems = [
           ...(openToSection ? [{ id: "open-to", label: "Open to" }] : []),
           { id: "how-sign-up-works", label: "How sign-up works" },

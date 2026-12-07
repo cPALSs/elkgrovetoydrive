@@ -1379,7 +1379,7 @@
             <h2>${escapeHtml(title)}</h2>
             ${lead ? `<p>${escapeHtml(lead)}</p>` : ""}
             <div class="vp-grid">${cards}</div>
-            ${renderVolunteerPartnersCta(partnersData?.cta)}
+            ${options.showCta ? renderVolunteerPartnersCta(partnersData?.cta) : ""}
           </section>`;
   }
 
