@@ -1,9 +1,7 @@
 {
   "meta": {
     "siteName": "Elk Grove Toy Drive Celebration",
-    "titleSuffix": "Elk Grove Toy Drive Celebration",
-    "idealistUrl": "https://ideali.st/jkLUEw",
-    "idealistNote": "Toy Drive 2026 Volunteer Directors — published 2026-07-15; long URL + admin in Operations/Staff/Recruitment/data/idealist-listing-template.json (toydrive-2026-directors)"
+    "titleSuffix": "Elk Grove Toy Drive Celebration"
   },
   "event": {
     "name": "10th Annual Elk Grove Toy Drive Celebration",
@@ -41,12 +39,17 @@
       "alt": "10th Annual Elk Grove Toy Drive Celebration 2026 flier — Sunday, December 6 at District 56, with sponsors"
     },
     "goal": "Our goal is 1,000 toys!",
-    "toyNote": "Free admission tickets are required. Please bring an unwrapped toy with a suggested $20 value.",
+    "toyNote": null,
     "video": {
       "src": "/assets/video/2025-highlights-hero-480.mp4",
       "sources": [
-        { "src": "/assets/video/2025-highlights-hero-720.mp4", "media": "(min-width: 768px)" },
-        { "src": "/assets/video/2025-highlights-hero-480.mp4" }
+        {
+          "src": "/assets/video/2025-highlights-hero-720.mp4",
+          "media": "(min-width: 768px)"
+        },
+        {
+          "src": "/assets/video/2025-highlights-hero-480.mp4"
+        }
       ],
       "poster": "/assets/video/2025-highlights-hero.jpg",
       "label": "Highlights from the 2025 celebration",
@@ -64,7 +67,8 @@
         "alt": "Toy delivery with Cosumnes Fire Station 71 for the 2025 Toy Drive",
         "caption": "Toys delivered with Cosumnes Fire Station 71"
       }
-    ]
+    ],
+    "thanks": "Thank you to our entire community who came out — sponsors, partners, volunteers, performers, families, and all the wonderful children who made the evening bright! Wrap-up to come soon!"
   },
   "cta": {
     "primaryLabel": "Join the team",
@@ -81,7 +85,12 @@
     "sponsorHref": "/sponsorship/",
     "ticketsLabel": "Get free event tickets",
     "ticketsNavLabel": "Free tickets",
-    "ticketsHref": "/tickets/"
+    "ticketsHref": "/tickets/",
+    "santaPhotos": {
+      "label": "Santa photos",
+      "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/Santa-Photos-2026/?storeId=10339#/home",
+      "badge": "Coming soon"
+    }
   },
   "volunteer": {
     "headline": "Volunteer for Toy Drive 2026",
@@ -106,10 +115,9 @@
     "emailSubject": "Toy Drive 2026 Director interest",
     "steps": [
       "Pick one role (or two if they're closely related — we'll talk). Open Interested in joining under each lane on Team for the full list.",
-      "Apply on Idealist — name your role, preferred contact method (email, text, or phone), and any events you're already committed to this season.",
+      "Email contact@elkgrovetoydrive.com — name your role, preferred contact method (email, text, or phone), and any events you're already committed to this season.",
       "We'll follow up within a few business days — introduce you to the chairs, share last year's runbooks, and set a first check-in."
-    ],
-    "idealistFallback": "Can't use Idealist? Email contact@elkgrovetoydrive.com with the role name and one sentence on why you're interested."
+    ]
   },
   "directorIntro": {
     "title": "What is a director?",
@@ -270,7 +278,7 @@
     },
     {
       "q": "I'm already helping with other cPALSs festivals — can I do both?",
-      "a": "Yes — tell us your season commitments on Idealist and we'll coordinate lanes so nothing collides."
+      "a": "Yes — tell us your season commitments when you email us and we'll coordinate lanes so nothing collides."
     }
   ],
   "about": {
@@ -308,22 +316,14 @@
           },
           {
             "year": 2025,
-            "count": "~900 toys"
+            "count": "~900 toys",
+            "charitiesHref": "/charities/#past-beneficiaries-2025"
           },
           {
             "year": "2026 goal",
-            "count": "1,000+ toys"
+            "count": "1,000+ toys",
+            "charitiesHref": "/charities/#partners"
           }
-        ],
-        "paragraphs": [
-          "This year’s partner charities are listed under Charities."
-        ]
-      },
-      {
-        "title": "Where & who",
-        "paragraphs": [
-          "The celebration is at District 56 in Elk Grove (Civic Center Drive) on Sunday, December 6, 2026, from 3:30–7:30 PM.",
-          "Toy Drive is a project of cPALSs. Questions: contact@elkgrovetoydrive.com."
         ]
       }
     ]
@@ -424,13 +424,8 @@
   },
   "production": {
     "headline": "Production",
-    "lead": "Team, volunteering, sponsorship, and Fund the Fete — the tools that build the celebration.",
+    "lead": "Volunteering, sponsorship, and Fund the Fete — the tools that build the celebration.",
     "links": [
-      {
-        "title": "Team",
-        "body": "Meet the chairs, co-host, and support team — and the director roles under each lane.",
-        "href": "/team/"
-      },
       {
         "title": "Volunteering",
         "body": "Sign up to help on Sunday, December 6 at District 56.",
@@ -493,7 +488,7 @@
   },
   "media": {
     "headline": "Media",
-    "lead": "Highlight reels and past celebration fliers from Elk Grove Toy Drive.",
+    "lead": "Highlight reels, Santa photos, and past celebration fliers from Elk Grove Toy Drive.",
     "contactNote": "Media inquiries: contact@elkgrovetoydrive.com",
     "videos": [
       {
@@ -555,6 +550,24 @@
         }
       ],
       "note": null
+    },
+    "santaPhotos": {
+      "heading": "Santa photos",
+      "cards": [
+        {
+          "title": "2026 Santa Photos",
+          "by": "Knoxwood Productions",
+          "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/Santa-Photos-2026/?storeId=10339#/home",
+          "badge": "Coming soon",
+          "body": "Photos will be posted within 24 to 48 hours of the celebration."
+        },
+        {
+          "title": "2025 Santa Photos",
+          "by": "Knoxwood Productions",
+          "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/santa-toy-drive-2025/",
+          "body": "Look up and download your family's photos from the 2025 celebration."
+        }
+      ]
     }
   },
   "footer": {
@@ -578,7 +591,7 @@
     },
     "join": {
       "title": "Apply & get involved",
-      "applyNote": "Open director seats live under each lane above — tap Interested in joining, then apply on Idealist. Name the lane or role you're interested in, preferred contact method (email, text, or phone), and any other events you're already working on this season."
+      "applyNote": "Open director seats live under each lane above — tap Interested in joining, then email contact@elkgrovetoydrive.com. Name the lane or role you're interested in, preferred contact method (email, text, or phone), and any other events you're already working on this season."
     },
     "roster": {
       "title": "Team",
@@ -625,6 +638,33 @@
               "instagram": "baothienngo"
             }
           ]
+        }
+      ]
+    }
+  },
+  "notices": {
+    "ticketsEnded": {
+      "title": "This year's event is over",
+      "body": [
+        "Thank you for celebrating with us! The 2026 Toy Drive Celebration has ended."
+      ],
+      "actions": [],
+      "embed": {
+        "src": "https://www.zeffy.com/en-US/embed/newsletter-form/subscribe-to-get-notified-about-new-events-16007",
+        "height": 180,
+        "title": "Signup form powered by Zeffy"
+      }
+    },
+    "volunteerEnded": {
+      "title": "This year's event has ended",
+      "body": [
+        "Thank you to every volunteer who helped make the 2026 Toy Drive Celebration happen!",
+        "Check out our Bugle list for more volunteer opportunities."
+      ],
+      "actions": [
+        {
+          "label": "Volunteer opportunities on Bugle",
+          "href": "https://app.buglevolunteers.com/directory?id=4842e460-c427-41e5-b221-12176ae3fa1d"
         }
       ]
     }

@@ -268,7 +268,7 @@ body.ls-nav-open {
     display: none;
   }
 
-  /* Unwrap mobile columns so desktop keeps About · Production · Resources. */
+  /* Unwrap mobile columns so desktop keeps About · Production · Media. */
   .site-nav-col {
     display: contents;
   }
@@ -281,7 +281,7 @@ body.ls-nav-open {
     order: 2;
   }
 
-  .ls-nav-group[data-nav-section="resources"] {
+  .ls-nav-group[data-nav-section="media"] {
     order: 3;
   }
 
@@ -2271,3 +2271,33 @@ a.co-chair-name {
   font-size: 0.95rem;
   font-style: normal;
 }
+
+/* Post-event (Bao 12/6/26): Santa photos button badge, thank-you line, Media → Santa photos cards, notice dialog */
+.home-santa-btn { position: relative; overflow: visible; }
+/* Badge floats over the button's bottom-right edge (Bao 12/6/26). */
+.home-santa-btn .home-santa-badge {
+  position: absolute;
+  right: -0.6rem;
+  bottom: -0.7rem;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+}
+.home-santa-badge, .santa-photo-badge {
+  --ls-chip-bg: var(--ls-accent, #f4d35e);
+  --ls-chip-fg: var(--ls-accent-foreground, #3a2a00);
+  font-size: 0.65rem;
+}
+.home-thanks { font-weight: 600; }
+.santa-photo-card { position: relative; }
+.santa-photo-card .santa-photo-badge { margin-bottom: 0.5rem; }
+.santa-photo-card h3 { margin: 0 0 0.2rem; }
+.santa-photo-by { margin: 0 0 0.5rem; font-weight: 600; opacity: 0.8; }
+.site-notice-dialog .ls-dialog-body p { margin: 0 0 0.6rem; }
+.site-notice-close { font-size: 1.4rem; line-height: 1; padding: 0.1rem 0.5rem; }
+.site-notice-dialog--embed { --ls-dialog-width: 34rem; }
+.site-notice-embed { position: relative; overflow: hidden; width: 100%; margin-top: 0.25rem; border-radius: var(--ls-radius-md, 8px); }
+.site-notice-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 480px) { .site-notice-embed { height: 250px !important; } } /* Zeffy heading wraps to 3 lines on phones */
+/* About: per-year link to that year's charities (Bao 12/6/26) */
+.toy-count-card { display: flex; flex-direction: column; }
+.toy-count-link { margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; font-weight: 600; }

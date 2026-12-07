@@ -140,10 +140,15 @@
           ? `<a class="ls-btn ls-btn--secondary" href="${escapeHtml(donateHref)}" target="_blank" rel="noopener">Donate</a>`
           : "";
         const ticketsBtn = ticketsHref
-          ? `<a class="ls-btn ls-btn--primary" href="${escapeHtml(ticketsHref)}" target="_blank" rel="noopener">${escapeHtml(ticketsLabel)}</a>`
+          ? `<a class="ls-btn ls-btn--primary" href="${escapeHtml(ticketsHref)}" target="_blank" rel="noopener" data-notice="ticketsEnded">${escapeHtml(ticketsLabel)}</a>`
           : `<a class="ls-btn ls-btn--primary" href="#" aria-disabled="true">${escapeHtml(ticketsLabel)}</a>`;
+        // Bao 12/6/26: Santa photos button after Donate, with a badge until the gallery is posted.
+        const sp = c.santaPhotos || {};
+        const santaBtn = sp.href
+          ? `<a class="ls-btn ls-btn--secondary home-santa-btn" href="${escapeHtml(sp.href)}" target="_blank" rel="noopener">${escapeHtml(sp.label || "Santa photos")}${sp.badge ? ` <span class="ls-chip home-santa-badge">${escapeHtml(sp.badge)}</span>` : ""}</a>`
+          : "";
         const goalHtml = h.goal ? `<p class="home-goal">${escapeHtml(h.goal)}</p>` : "";
-        const ticketsCta = `${goalHtml}<div class="cta-row home-intro-cta">${ticketsBtn}${donateBtn}</div>`;
+        const ticketsCta = `${goalHtml}<div class="cta-row home-intro-cta">${ticketsBtn}${donateBtn}${santaBtn}</div>`;
         const main = document.getElementById("main");
         const v = h.video || {};
         // Resolution by screen: <source media> picks the first match at load (720p on wide screens, 480p on phones).
@@ -173,6 +178,7 @@
               ${ticketsCta}
               <p class="home-intro">${escapeHtml(h.intro)}</p>
               ${h.toyNote ? `<p class="home-toy-note">${escapeHtml(h.toyNote)}</p>` : ""}
+              ${h.thanks ? `<p class="home-thanks">${escapeHtml(h.thanks)}</p>` : ""}
             </div>
             ${renderHomeFlyer(h.flyer)}
           </div>

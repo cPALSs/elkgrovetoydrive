@@ -131,7 +131,7 @@
         href: "/about/",
         children: [
           { id: "charities", label: "Charities", href: "/charities/" },
-          { id: "media", label: "Media", href: "/resources/media/" },
+          { id: "team", label: "Team", href: "/team/" }, // Bao 12/6/26: moved from Production
         ],
       },
       {
@@ -139,25 +139,13 @@
         label: "Production",
         href: "/production/",
         children: [
-          { id: "team", label: "Team", href: "/team/" },
           { id: "volunteer", label: "Volunteering", navLabel: "Volunteering", href: "/volunteer/" },
           { id: "sponsorship", label: "Sponsorship", navLabel: "Sponsorship", href: "/sponsorship/" },
           { id: "build", label: "Fund the Fete", navLabel: "Fund the Fete", href: "/fund-the-fete/" },
         ],
       },
-      {
-        id: "resources",
-        label: "Resources",
-        href: "/resources/",
-        children: [
-          {
-            id: "santaPhotos2025",
-            label: "2025 Santa Photos",
-            href: "https://knoxwood-productions.mypixhome.com/instant-gallery/santa-toy-drive-2025/",
-            external: true,
-          },
-        ],
-      },
+      // Bao 12/6/26: Resources menu removed; Media is top level (Santa photos live on the Media page).
+      { id: "media", label: "Media", href: "/resources/media/" },
     ];
   }
 
@@ -177,7 +165,8 @@
     }
     const current = page.id === activePage ? ' aria-current="page"' : "";
     const external = page.external ? ' target="_blank" rel="noopener"' : "";
-    return `<a href="${page.href}" data-nav-id="${escapeHtml(page.id)}"${current}${external}>${escapeHtml(navLinkLabel(page))}</a>`;
+    // Top-level item without a submenu (Media): same group wrapper + parent styling as About/Production.
+    return `<div class="ls-nav-group${page.id === activePage ? " ls-is-active" : ""}" data-nav-section="${escapeHtml(page.id)}"><a class="ls-nav-parent" href="${page.href}" data-nav-id="${escapeHtml(page.id)}"${current}${external}>${escapeHtml(navLinkLabel(page))}</a></div>`;
   }
 
   function renderNavLinks(pages, activePage) {
@@ -189,7 +178,7 @@
     const label = cachedSite?.cta?.ticketsNavLabel || "Free tickets";
     const external = href ? ' target="_blank" rel="noopener"' : "";
     const disabled = href ? "" : ' aria-disabled="true"';
-    return `<a class="ls-btn ls-btn--primary ls-btn--pill site-nav-tickets-cta${href ? "" : " is-disabled"}" href="${href || "#"}" data-nav-id="tickets"${external}${disabled}>${escapeHtml(label)}</a>`;
+    return `<a class="ls-btn ls-btn--primary ls-btn--pill site-nav-tickets-cta${href ? "" : " is-disabled"}" href="${href || "#"}" data-nav-id="tickets" data-notice="ticketsEnded"${external}${disabled}>${escapeHtml(label)}</a>`;
   }
 
   function renderNavDonateCta() {
@@ -203,7 +192,7 @@
     const pages = getNavPages();
     const byId = Object.fromEntries(pages.map((page) => [page.id, page]));
 
-    // Mobile drawer: top row = Free tickets + Donate pills; below = left (About + Resources) & right (Production).
+    // Mobile drawer: top row = Free tickets + Donate pills; below = left (About + Media) & right (Production).
     // Desktop (≥880px): columns unwrap; CTA row stays mobile-only (hidden in CSS).
     const links = `
       <div class="site-nav-cta-row">
@@ -212,7 +201,7 @@
       </div>
       <div class="site-nav-col site-nav-col-left">
         ${renderNavItem(byId.about, activePage)}
-        ${renderNavItem(byId.resources, activePage)}
+        ${renderNavItem(byId.media, activePage)}
       </div>
       <div class="site-nav-col site-nav-col-right">
         ${renderNavItem(byId.production, activePage)}
@@ -322,7 +311,7 @@
         })
         .join("");
       const sublinks = restHtml ? `<div class="ls-footer-sublinks">${restHtml}</div>` : "";
-      columns.unshift(`<div class="ls-footer-col">${parent}${sublinks}</div>`);
+      columns.push(`<div class="ls-footer-col">${parent}${sublinks}</div>`); // Bao 12/6/26: Media is the last (third) column
     }
     return columns.join("");
   }
@@ -449,23 +438,17 @@
   }
 
   function renderApplyBlock(site) {
+    // Bao 12/6/26: email is the only way to apply (Idealist removed).
     const apply = site.apply;
-    const idealist = site.meta?.idealistUrl;
-    const idealistBtn = idealist
-      ? `<a class="ls-btn ls-btn--primary" href="${escapeHtml(idealist)}" target="_blank" rel="noopener">Apply on Idealist</a>`
-      : `<span class="ls-btn ls-btn--primary" style="opacity:0.65;cursor:default" title="Idealist link coming soon">Apply on Idealist</span>`;
-
     const mailto = `mailto:${apply.email}?subject=${encodeURIComponent(apply.emailSubject)}`;
 
     return `
     <div class="cta-row">
-      ${idealistBtn}
-      <a class="ls-btn ls-btn--secondary" href="${mailto}">Email ${escapeHtml(apply.email)}</a>
+      <a class="ls-btn ls-btn--primary" href="${mailto}">Email ${escapeHtml(apply.email)}</a>
     </div>
     <ol class="steps-list">
       ${apply.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
     </ol>
-    <p class="muted">${escapeHtml(apply.idealistFallback)}</p>
   `;
   }
 
@@ -578,11 +561,11 @@
     `;
   }
 
-  function renderBenefitting(site) {
+  function renderBenefitting(site, labelOverride) {
     const charities = site?.charities ?? {};
     const partners = Array.isArray(charities.partners) ? charities.partners : [];
     if (!partners.length) return "";
-    const label = charities.benefittingLabel || "Benefitting";
+    const label = labelOverride || charities.benefittingLabel || "Benefitting";
     const items = partners
       .map((partner) => {
         const name = partner?.name || "";
@@ -698,6 +681,7 @@
           <span class="toy-count-year">${escapeHtml(String(row.year))}</span>
           <span class="toy-count-value">${escapeHtml(String(row.count))}</span>
           ${note}
+          ${row.charitiesHref ? `<a class="toy-count-link" href="${escapeHtml(row.charitiesHref)}">${escapeHtml(row.charitiesLabel || "Benefitting charities")}</a>` : ""}
         </div>`;
       })
       .join("");
@@ -938,7 +922,7 @@
     </div>`;
   }
 
-  function renderAboutSections(about) {
+  function renderAboutSections(about, site) {
     const sections = about.sections ?? [];
     if (sections.length) {
       return sections
@@ -1034,8 +1018,56 @@
     }
   }
 
+  // Post-event notices (Bao 12/6/26): buttons with data-notice="<key>" open a small dialog
+  // from site.notices[key] instead of following their link. Remove the key to restore the link.
+  function openNoticeDialog(notice) {
+    let dialog = document.getElementById("site-notice-dialog");
+    if (!dialog) {
+      dialog = document.createElement("dialog");
+      dialog.id = "site-notice-dialog";
+      dialog.className = "ls-dialog site-notice-dialog";
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      document.body.appendChild(dialog);
+    }
+    const actions = (notice.actions ?? [])
+      .map((a, i) => {
+        const external = /^https?:\/\//i.test(a.href ?? "") ? ' target="_blank" rel="noopener"' : "";
+        return `<a class="ls-btn ${i === 0 ? "ls-btn--primary" : "ls-btn--secondary"}" href="${escapeHtml(a.href)}"${external}>${escapeHtml(a.label)}</a>`;
+      })
+      .join("");
+    dialog.innerHTML = `
+      <div class="ls-dialog-inner">
+        <div class="ls-dialog-header">
+          <h2 class="ls-dialog-title">${escapeHtml(notice.title ?? "")}</h2>
+          <form method="dialog"><button class="ls-btn ls-btn--ghost site-notice-close" aria-label="Close">×</button></form>
+        </div>
+        <div class="ls-dialog-body">${(notice.body ?? []).map((p) => `<p>${escapeHtml(p)}</p>`).join("")}</div>
+        ${notice.embed?.src ? `<div class="site-notice-embed" style="height:${Number(notice.embed.height) || 280}px"><iframe title="${escapeHtml(notice.embed.title ?? "Signup form")}" src="${escapeHtml(notice.embed.src)}" loading="lazy" allowtransparency="true"></iframe></div>` : ""}
+        ${actions ? `<div class="ls-dialog-actions">${actions}</div>` : ""}
+      </div>`;
+    dialog.classList.toggle("site-notice-dialog--embed", Boolean(notice.embed?.src));
+    if (typeof dialog.showModal === "function") dialog.showModal();
+  }
+
+  function initNotices() {
+    if (document.documentElement.dataset.noticesBound === "1") return;
+    document.documentElement.dataset.noticesBound = "1";
+    document.addEventListener("click", (event) => {
+      const el = event.target.closest?.("[data-notice]");
+      if (!el) return;
+      const notice = cachedSite?.notices?.[el.dataset.notice];
+      if (!notice) return;
+      event.preventDefault();
+      closeNavMenu();
+      openNoticeDialog(notice);
+    }, true);
+  }
+
   function initPageShell(activePage) {
     mountNav(activePage);
+    initNotices();
     initTheme();
     initNavMenu();
     initFlierLightbox();
@@ -1627,6 +1659,9 @@
     const hasPosters = (posterWall?.posters ?? []).length > 0;
     const tocItems = [];
     if (videos.length) tocItems.push({ id: "videos", label: videosHeading });
+    const santa = media?.santaPhotos;
+    const santaCards = santa?.cards ?? [];
+    if (santaCards.length) tocItems.push({ id: "santa-photos", label: santa.heading ?? "Santa photos" });
     if (hasPosters) {
       tocItems.push({
         id: "posters",
@@ -1647,6 +1682,24 @@
       </section>`
       : "";
 
+    const santaHtml = santaCards.length
+      ? `
+      <section class="content-section ls-doc-section" id="santa-photos" data-doc-section>
+        <h2>${escapeHtml(santa.heading ?? "Santa photos")}</h2>
+        ${santa.intro ? `<p>${escapeHtml(santa.intro)}</p>` : ""}
+        <div class="resource-card-grid santa-photo-grid">${santaCards
+          .map(
+            (c) => `
+          <a class="resource-card santa-photo-card" href="${escapeHtml(c.href)}" target="_blank" rel="noopener noreferrer">
+            ${c.badge ? `<span class="ls-chip santa-photo-badge">${escapeHtml(c.badge)}</span>` : ""}
+            <h3>${escapeHtml(c.title)}</h3>
+            ${c.by ? `<p class="santa-photo-by">by ${escapeHtml(c.by)}</p>` : ""}
+            ${c.body ? `<p>${escapeHtml(c.body)}</p>` : ""}
+          </a>`,
+          )
+          .join("")}</div>
+      </section>`
+      : "";
     const postersHtml = hasPosters ? renderPosterWall(posterWall) : "";
     const contact = media?.contactNote
       ? `<p class="muted media-contact-note">${escapeHtml(media.contactNote)}</p>`
@@ -1655,7 +1708,7 @@
       !videos.length && !hasPosters
         ? `<p class="muted">Media coming soon.</p>`
         : "";
-    const mainHtml = `${videosHtml}${postersHtml}${empty}${contact}`;
+    const mainHtml = `${videosHtml}${santaHtml}${postersHtml}${empty}${contact}`;
 
     return `
       <section class="hero">
@@ -1770,7 +1823,7 @@
           <h3>Apply &amp; get involved</h3>
           <p>${escapeHtml(
             site.teamPage?.join?.applyNote ??
-              "Name the role you're interested in, then apply on Idealist.",
+              "Name the role you're interested in, then email us.",
           )}</p>
           ${renderApplyBlock(site)}
         </div>
@@ -1865,7 +1918,7 @@
             <h3>Apply to an open role</h3>
             <p>${escapeHtml(
               join.applyNote ??
-                "Apply on Idealist — name the lane or role you're interested in.",
+                "Email us — name the lane or role you're interested in.",
             )}</p>
             ${renderApplyBlock(site)}
           </section>`;
