@@ -1,0 +1,56 @@
+{
+  "eventYear": 2026,
+  "title": "Volunteer Partners",
+  "lead": "These are our official club partners: schools and clubs that joined the 2026 Toy Drive as a group, with their officers bringing members to volunteer.",
+  "cta": {
+    "text": "Interested in being a partner? Have your club officer do a group registration.",
+    "label": "Register as a group",
+    "href": "https://bglvol.com/iwlnnquc",
+    "notice": "volunteerEnded"
+  },
+  "tierOrder": [
+    "Volunteer Partners"
+  ],
+  "sponsors": [
+    {
+      "name": "Lạc Hồng Vietnamese School",
+      "tier": "Volunteer Partners",
+      "url": "https://www.lachongcenter.org/",
+      "logo": "2026/lac-hong.png",
+      "notes": "Bugle group reservations 'Lạc Hồng School' + 'Nick Huynh Lac Hong' on the partner shift (Bao 12/7/26). Graph org lac-hong-vietnamese-school. Logo: lachongcenter.org site logo (custom-logo, 250px).",
+      "linkLabel": "lachongcenter.org"
+    },
+    {
+      "name": "Florin High School Vietnamese Student Association",
+      "tier": "Volunteer Partners",
+      "url": "https://www.instagram.com/florinvsa/",
+      "logo": "2026/florin-hs-vsa.jpg",
+      "notes": "Officially represented club (Bao 12/2/26: VP Rita Vang + Rusty Agcaoili, advisors). Graph florin-high-school-vietnamese-student-association. Logo: IG profile picture 150px.",
+      "linkLabel": "@florinvsa"
+    },
+    {
+      "name": "Franklin High School Key Club",
+      "tier": "Volunteer Partners",
+      "url": "https://www.instagram.com/_franklinkeyclub/",
+      "logo": "2026/franklin-hs-key-club.jpg",
+      "notes": "Officially represented club (Bao 12/2/26: President Ky Pham). Graph franklin-high-school-key-club. Logo: IG profile picture 150px.",
+      "linkLabel": "@_franklinkeyclub"
+    },
+    {
+      "name": "Monterey Trail High School Key Club",
+      "tier": "Volunteer Partners",
+      "url": "https://www.instagram.com/mthskc/",
+      "logo": "2026/monterey-trail-hs-key-club.jpg",
+      "notes": "Confirmed 12/5/26 by President Taylor Chao with advisor Pedro Jacinto cc'd. Graph monterey-trail-high-school-key-club. Logo: IG profile picture 150px.",
+      "linkLabel": "@mthskc"
+    },
+    {
+      "name": "Monterey Trail High School National Honor Society",
+      "tier": "Volunteer Partners",
+      "url": "https://www.instagram.com/mths_nhs/",
+      "logo": "2026/monterey-trail-hs-nhs.jpg",
+      "notes": "Officially represented club (Bao 12/2/26: group leader + advisor J. Yanos; Bugle group reservation). IG @mths_nhs (Bao 12/7/26). Logo: IG profile picture 150px.",
+      "linkLabel": "@mths_nhs"
+    }
+  ]
+}

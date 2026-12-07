@@ -1342,6 +1342,47 @@
           </section>`;
   }
 
+  function renderVolunteerPartnersCta(cta) {
+    if (!cta?.href) return "";
+    const notice = cta.notice ? ` data-notice="${escapeHtml(cta.notice)}"` : "";
+    return `
+            <div class="vp-cta">
+              ${cta.text ? `<p>${escapeHtml(cta.text)}</p>` : ""}
+              <a class="ls-btn ls-btn--primary" href="${escapeHtml(cta.href)}" rel="noopener"${notice}>${escapeHtml(cta.label || "Register as a group")}</a>
+            </div>`;
+  }
+
+  /** Homepage "Volunteer Partners" strip: two-across cards, logo left, name + link right. */
+  function renderHomeVolunteerPartners2026(partnersData, options = {}) {
+    const partners = (partnersData?.sponsors ?? [])
+      .slice()
+      .sort(compareSponsorDisplayName);
+    if (!partners.length) return "";
+    const cards = partners
+      .map((p) => {
+        const logo = p.logo
+          ? `<img class="vp-card-logo" src="/sponsors/${escapeHtml(p.logo)}" alt="" loading="lazy" />`
+          : "";
+        const sub = p.linkLabel
+          ? `<span class="vp-card-link">${escapeHtml(p.linkLabel)}</span>`
+          : "";
+        const body = `${logo}<span class="vp-card-text"><span class="vp-card-name">${escapeHtml(p.name)}</span>${sub}</span>`;
+        return p.url
+          ? `<a class="vp-card" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">${body}</a>`
+          : `<div class="vp-card">${body}</div>`;
+      })
+      .join("");
+    const title = partnersData?.title ?? "Volunteer Partners";
+    const lead = partnersData?.lead ?? "";
+    return `
+          <section class="content-section ${options.docSection ? "ls-doc-section vp-section--doc" : "home-build-cta"} home-volunteer-partners-2026"${options.docSection ? ` id="${escapeHtml(options.id || "volunteer-partners")}" data-doc-section` : ""}>
+            <h2>${escapeHtml(title)}</h2>
+            ${lead ? `<p>${escapeHtml(lead)}</p>` : ""}
+            <div class="vp-grid">${cards}</div>
+            ${renderVolunteerPartnersCta(partnersData?.cta)}
+          </section>`;
+  }
+
   /** @deprecated Prefer mergeSponsorsDisplay + renderHomeSponsors2026. */
   function renderHomeVolunteers2026(volunteers2026Data) {
     const display = mergeSponsorsDisplay(null, volunteers2026Data);
@@ -1998,6 +2039,7 @@
     mergeSponsorsDisplay,
     renderSponsorTierHtml,
     renderHomeSponsors2026,
+    renderHomeVolunteerPartners2026,
     renderHomeVolunteers2026,
     renderSponsorshipPage,
     renderTeamPage,

@@ -93,8 +93,8 @@
     }
   },
   "volunteer": {
-    "headline": "Volunteer for Toy Drive 2026",
-    "intro": "Help day-of or lead a lane at the event on Sunday, December 6 at District 56.",
+    "headline": "Volunteer for Toy Drive",
+    "intro": "Help day-of or lead a lane at the event on Sunday, December 6, 2026 at District 56.",
     "openTo": [
       "Officer-led groups and individual volunteers",
       "High school students and adults"
@@ -103,12 +103,29 @@
     "bugleUrlLong": "https://app.buglevolunteers.com/registration?id=84687655-1894-4d1b-9f5a-b92a6a349bb8",
     "ctaLabel": "Sign up to help day-of",
     "bullets": [
-      "Pick one or more shifts: Pre (11:30 AM–3:30 PM setup, 4 hr), During (3:30–7:30 guest stations), Cleanup (7:00–9:00 PM teardown).",
+      {
+        "text": "Pick one or more shifts (max 8 hours per day):",
+        "sub": [
+          "Early Setup: 10:00 AM–1:00 PM",
+          "Later Setup: 12:30–3:30 PM",
+          "During: 3:30–7:30 PM (guest stations)",
+          "Cleanup: 7:00–9:00 PM (teardown)"
+        ]
+      },
       "Registration is interest only — you stay waitlisted until we approve.",
-      "If approved, we email a digital waiver next; arrival and check-in details come closer to December 6.",
+      {
+        "text": "Approval requires a signed ",
+        "link": {
+          "label": "volunteer waiver",
+          "href": "/volunteer/waiver/"
+        },
+        "after": ". Sign it after you register. 18 or older: sign for yourself. Under 18: a parent or guardian signs."
+      },
+      "Arrival and check-in details come closer to the event.",
       "Unwrapped toys are welcome if you bring them — empty hands are fine too."
     ],
-    "contactEmail": "contact@elkgrovetoydrive.com"
+    "contactEmail": "contact@elkgrovetoydrive.com",
+    "waiverUrl": "/volunteer/waiver/"
   },
   "apply": {
     "email": "contact@elkgrovetoydrive.com",

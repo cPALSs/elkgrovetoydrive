@@ -120,14 +120,16 @@
         renderPhotoStrip,
         renderHomeFlyer,
         renderHomeSponsors2026,
+        renderHomeVolunteerPartners2026,
         initMediaPlayers,
       } = window.ToyDriveSite;
       initPageShell("home");
       try {
-        const [site, sponsors2026Data, service2026Data] = await Promise.all([
+        const [site, sponsors2026Data, service2026Data, volunteerPartnersData] = await Promise.all([
           loadSiteData(),
           loadJsonData("data/toydrive-2026-sponsors-display.json"),
           loadJsonData("data/toydrive-2026-volunteers-display.json"),
+          loadJsonData("data/toydrive-2026-volunteer-partners-display.json"),
         ]);
         setPageTitle(site);
         const e = site.event;
@@ -196,6 +198,7 @@
             </section>
             ${renderPhotoStrip(h.photos, "From the 2025 celebration", { bleed: true })}
             ${renderHomeSponsors2026(site.sponsorship, sponsors2026Data, service2026Data)}
+            ${renderHomeVolunteerPartners2026(volunteerPartnersData)}
           </div>
         `;
         initMediaPlayers(main);

@@ -2301,3 +2301,107 @@ a.co-chair-name {
 /* About: per-year link to that year's charities (Bao 12/6/26) */
 .toy-count-card { display: flex; flex-direction: column; }
 .toy-count-link { margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; font-weight: 600; }
+
+/* Homepage Volunteer Partners: two-across cards, logo left, text right */
+.home-sponsors-2026 + .home-volunteer-partners-2026 {
+  margin-top: 1.5rem;
+}
+
+.vp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 52rem;
+  margin: 1.5rem auto 0;
+}
+
+@media (max-width: 40rem) {
+  .vp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vp-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--ls-sponsor-bg);
+  border: 1px solid var(--ls-sponsor-border);
+  border-radius: var(--ls-radius);
+  color: var(--ls-sponsor-fg);
+  text-align: left;
+  text-decoration: none;
+  transition: border-color var(--ls-duration-fast) ease, color var(--ls-duration-fast) ease;
+}
+
+a.vp-card:hover {
+  border-color: var(--ls-primary);
+  color: var(--ls-primary);
+}
+
+.vp-card-logo {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+
+.vp-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.vp-card-name {
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.vp-card-link {
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.vp-cta {
+  margin-top: 1.75rem;
+  text-align: center;
+}
+
+.vp-cta p {
+  margin: 0 0 0.75rem;
+}
+
+.home-volunteer-partners-2026 > p,
+.vp-cta p {
+  text-wrap: balance;
+}
+
+/* Volunteer page: partners section sits in the doc layout, left-aligned */
+.vp-section--doc .vp-grid {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
+}
+
+.vp-section--doc .vp-cta {
+  text-align: left;
+}
+
+.vp-section--doc .vp-card {
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.vp-section--doc .vp-card-logo {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.vp-section--doc .vp-card-name {
+  font-size: 0.95rem;
+}
