@@ -1440,10 +1440,12 @@
     const tiers2026Html = renderSponsorTierHtml(display2026, {
       idPrefix: "2026-",
       centerGrid: false,
+      groupSingleTiers: true,
     });
     const tiers2025Html = renderSponsorTierHtml(display2025, {
       idPrefix: "2025-",
       centerGrid: false,
+      groupSingleTiers: true,
     });
 
     const tocItems = [

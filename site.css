@@ -1705,6 +1705,46 @@ a.co-chair-name {
   );
 }
 
+/* /sponsorship/: consecutive single-sponsor tiers share one row (same 4-col
+   track as .ls-sponsor-grid, left-aligned); each tier keeps its heading above its card. */
+.ls-doc-main .ls-sponsor-supercard-row {
+  --ls-sponsor-grid-gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      min(
+        100%,
+        max(
+          var(--ls-sponsor-min),
+          calc((100% - 3 * var(--ls-sponsor-grid-gap)) / 4)
+        )
+      ),
+      1fr
+    )
+  );
+  gap: var(--ls-sponsor-grid-gap);
+}
+
+@media (min-width: 640px) {
+  .ls-doc-main .ls-sponsor-supercard-row {
+    --ls-sponsor-grid-gap: 1rem;
+  }
+}
+
+.ls-doc-main .ls-sponsor-supercard {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  min-width: 0;
+  margin: 0;
+}
+
+.ls-doc-main .ls-sponsor-supercard .ls-sponsor-card {
+  width: 100%;
+  height: auto;
+}
+
 .ls-sponsor-grid--center {
   max-width: calc(4 * var(--ls-sponsor-min) + 3 * var(--ls-sponsor-grid-gap));
   margin-inline: auto;
