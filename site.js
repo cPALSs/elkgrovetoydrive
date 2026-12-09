@@ -144,8 +144,9 @@
           { id: "build", label: "Fund the Fete", navLabel: "Fund the Fete", href: "/fund-the-fete/" },
         ],
       },
-      // Bao 12/6/26: Resources menu removed; Media is top level (Santa photos live on the Media page).
-      { id: "media", label: "Media", href: "/resources/media/" },
+      // Bao 12/6/26: Resources menu removed; Media is top level. 12/8/26: renamed Memories, path /memories/
+      // (old /resources/media/ and /media/ redirect here).
+      { id: "memories", label: "Memories", href: "/memories/" },
     ];
   }
 
@@ -201,7 +202,7 @@
       </div>
       <div class="site-nav-col site-nav-col-left">
         ${renderNavItem(byId.about, activePage)}
-        ${renderNavItem(byId.media, activePage)}
+        ${renderNavItem(byId.memories, activePage)}
       </div>
       <div class="site-nav-col site-nav-col-right">
         ${renderNavItem(byId.production, activePage)}
@@ -1782,7 +1783,7 @@
 
     return `
       <section class="hero">
-        <h1>${escapeHtml(media?.headline ?? "Media")}</h1>
+        <h1>${escapeHtml(media?.headline ?? "Memories")}</h1>
         ${media?.lead ? `<p class="hero-lead">${escapeHtml(media.lead)}</p>` : ""}
       </section>
       ${tocItems.length ? wrapDocLayout(renderDocToc(tocItems), mainHtml) : `<div class="media-page-body">${mainHtml}</div>`}`;

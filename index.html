@@ -161,13 +161,27 @@
         const heroVideo = v.src || heroSources
           ? `<video class="home-hero-video"${heroSources ? "" : ` src="${escapeHtml(v.src)}"`}${v.poster ? ` poster="${escapeHtml(v.poster)}"` : ""} muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1">${heroSources}</video>`
           : "";
-        const watchLink = v.watchHref
-          ? `<a class="home-hero-watch" href="${escapeHtml(v.watchHref)}" target="_blank" rel="noopener"><span class="home-hero-watch-icon" aria-hidden="true"></span>${escapeHtml(v.watchLabel || "Watch with sound")}</a>`
+        // Bao 12/8/26: with a hero video, "Watch with sound" unmutes the playing loop in place and fades
+        // the text + scrim; a Mute button brings them back. watchHref is only the no-video fallback.
+        const watchLabel = escapeHtml(v.watchLabel || "Watch with sound");
+        const watchLink = heroVideo
+          ? `<button type="button" class="home-hero-watch" data-hero-sound><span class="home-hero-watch-icon" aria-hidden="true"></span>${watchLabel}</button>`
+          : v.watchHref
+            ? `<a class="home-hero-watch" href="${escapeHtml(v.watchHref)}" target="_blank" rel="noopener"><span class="home-hero-watch-icon" aria-hidden="true"></span>${watchLabel}</a>`
+            : "";
+        // Flat stroke icons (Lucide-style rotate-ccw / volume-x), currentColor.
+        const ico = (d) => `<svg class="home-hero-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+        const muteBtn = heroVideo
+          ? `<div class="home-hero-sound-ctrls">
+              <button type="button" class="home-hero-ctrl home-hero-ctrl--icon" data-hero-restart aria-label="Restart video">${ico('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>')}</button>
+              <button type="button" class="home-hero-ctrl" data-hero-mute aria-label="Mute and show event details">${ico('<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>')}<span>Mute</span></button>
+            </div>`
           : "";
         main.innerHTML = `
           <section class="hero home-hero${heroVideo ? " home-hero--video" : ""}"${v.label ? ` aria-label="${escapeHtml(e.name)}"` : ""}>
             ${heroVideo}
             <div class="home-hero-scrim" aria-hidden="true"></div>
+            ${muteBtn}
             <div class="home-hero-inner">
               <h1>${escapeHtml(e.name)}</h1>
               <div class="home-hero-meta">
@@ -215,8 +229,23 @@
         const heroVid = main.querySelector(".home-hero-video");
         if (heroVid) {
           const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-          const sync = (visible) => {
-            if (reduce.matches || !visible) heroVid.pause();
+          const hero = main.querySelector(".home-hero");
+          const soundOn = () => hero.classList.contains("is-sound");
+          const setSound = (on) => {
+            hero.classList.toggle("is-sound", on);
+            heroVid.muted = !on;
+            heroVid.loop = !on; // with sound, play through once, then fall back to the silent loop
+            if (on) heroVid.play().catch(() => {});
+            else sync(visible);
+            (on ? main.querySelector("[data-hero-mute]") : main.querySelector("[data-hero-sound]"))?.focus({ preventScroll: true });
+          };
+          main.querySelector("[data-hero-sound]")?.addEventListener("click", () => setSound(true));
+          main.querySelector("[data-hero-mute]")?.addEventListener("click", () => setSound(false));
+          main.querySelector("[data-hero-restart]")?.addEventListener("click", () => { heroVid.currentTime = 0; heroVid.play().catch(() => {}); });
+          heroVid.addEventListener("ended", () => { setSound(false); heroVid.currentTime = 0; sync(visible); });
+          const sync = (vis) => {
+            if (soundOn() && !vis) { setSound(false); return; }
+            if (!soundOn() && (reduce.matches || !vis)) heroVid.pause();
             else heroVid.play().catch(() => {});
           };
           let visible = true;

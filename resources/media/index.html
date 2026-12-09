@@ -1,79 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="auto" data-ls-theme="verdant" data-ls-scheme="auto">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-934PPCQGLJ"></script>
   <script src="../../analytics.js"></script>
-
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Elk Grove Toy Drive Celebration media by year — highlight reels, fliers, and links to the photographers’ galleries." />
-  <link rel="canonical" href="https://elkgrovetoydrive.com/resources/media/" />
-  <meta property="og:title" content="Media — Elk Grove Toy Drive Celebration" />
-  <meta property="og:description" content="Elk Grove Toy Drive Celebration media by year — highlight reels, fliers, and links to the photographers’ galleries." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://elkgrovetoydrive.com/resources/media/" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Media — Elk Grove Toy Drive Celebration" />
-  <meta name="twitter:description" content="Elk Grove Toy Drive Celebration media by year — highlight reels, fliers, and links to the photographers’ galleries." />
-
-  <title>Media — Elk Grove Toy Drive Celebration</title>
-  <script src="../../clean-urls.js"></script>
-  <script>
-    (function () {
-      try {
-        var t = sessionStorage.getItem("toydrive-theme");
-        if (t === "light" || t === "dark") {
-          document.documentElement.setAttribute("data-theme", t);
-          document.documentElement.setAttribute("data-ls-scheme", t);
-        }
-      } catch (_) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="/vendor/lsds/fonts/metropolis.css" />
-  <link rel="stylesheet" href="/vendor/lsds/lsds.css" />
-  <link rel="stylesheet" href="/vendor/lsds/themes/verdant.css" />
-  <link rel="stylesheet" href="../../site.css" />
+  <link rel="canonical" href="https://elkgrovetoydrive.com/memories/" />
+  <meta http-equiv="refresh" content="0; url=https://elkgrovetoydrive.com/memories/" />
+  <title>Redirecting to Memories — Elk Grove Toy Drive Celebration</title>
 </head>
 <body>
-  <div id="site-nav"></div>
-  <main class="page-wrap page-wrap--doc" id="main">
-    <div id="seo-prerender" class="seo-prerender">
-      <section class="hero">
-        <h1>Media</h1>
-        <p>Highlight reels from recent Elk Grove Toy Drive Celebrations.</p>
-      </section>
-    </div>
-  </main>
-  <div id="site-footer"></div>
-  <script src="/vendor/lsds/lsds.iife.js"></script>
-  <script src="../../doc-scroll.js"></script>
-  <script src="../../site.js"></script>
-  <script>
-    (async function () {
-      const {
-        initPageShell,
-        loadSiteData,
-        mountFooter,
-        renderMediaPage,
-        initMediaPlayers,
-        initDocToc,
-        setPageTitle,
-        escapeHtml,
-      } = window.ToyDriveSite;
-      initPageShell("media");
-      try {
-        const site = await loadSiteData();
-        setPageTitle(site, "Media");
-        document.getElementById("main").innerHTML = renderMediaPage(site.media);
-        initDocToc();
-        initMediaPlayers();
-        mountFooter(site);
-        // Page is rendered after load, so honor #y2026-style links once the sections exist.
-        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-      } catch (err) {
-        document.getElementById("main").innerHTML = `<p class="error-panel">${escapeHtml(err.message)}</p>`;
-      }
-    })();
-  </script>
+  <p>Media is now Memories. Redirecting to <a href="/memories/">elkgrovetoydrive.com/memories/</a>…</p>
+  <script>location.replace("/memories/" + location.hash);</script>
 </body>
 </html>

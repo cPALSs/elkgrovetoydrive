@@ -53,7 +53,7 @@
       ],
       "poster": "/assets/video/2026-highlights-hero.jpg",
       "label": "Highlights from the 2026 celebration",
-      "watchHref": "/resources/media/#y2026",
+      "watchHref": "/memories/#y2026",
       "watchLabel": "Watch with sound"
     },
     "photos": [
@@ -73,11 +73,11 @@
     "photosCredit": "Photos: Aceno Creative",
     "photosMore": {
       "label": "See more photos",
-      "href": "/resources/media/#y2026"
+      "href": "/memories/#y2026"
     },
     "thanks": "Thank you to our entire community who came out — sponsors, partners, volunteers, performers, families, and all the wonderful children who made the evening bright! Wrap-up to come soon!",
     "thanksPhotos": {
-      "href": "/resources/media/#y2026",
+      "href": "/memories/#y2026",
       "label": "2026 event photos",
       "items": [
         {
@@ -482,9 +482,9 @@
     "lead": "Celebration media and guest Santa photos.",
     "links": [
       {
-        "title": "Media",
-        "body": "Highlight reels and past celebration fliers.",
-        "href": "/resources/media/"
+        "title": "Memories",
+        "body": "Highlight reels, fliers, and photo galleries from each year's celebration.",
+        "href": "/memories/"
       },
       {
         "title": "2025 Santa Photos",
@@ -521,7 +521,7 @@
     ]
   },
   "media": {
-    "headline": "Media",
+    "headline": "Memories",
     "lead": "Each year's celebration in highlight reels, fliers, and photos — newest first. Galleries are hosted by the photographers; see all and order prints there.",
     "contactNote": "Media inquiries: contact@elkgrovetoydrive.com",
     "years": [

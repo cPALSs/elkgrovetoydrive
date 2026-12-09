@@ -378,7 +378,7 @@ body {
   margin: -1rem calc(50% - 50vw) 1.75rem;
   padding: 0;
   overflow: hidden;
-  background: #1b1a17 url("/assets/video/2025-highlights-hero.jpg") center / cover no-repeat;
+  background: #1b1a17 url("/assets/video/2026-highlights-hero.jpg") center / cover no-repeat;
   color: #fff;
 }
 
@@ -2502,3 +2502,33 @@ a.vp-card:hover {
 @media (min-width: 720px) {
   .home-strip-credit { --strip-gutter: clamp(1.25rem, 4vw, 3rem); margin-inline: calc(50% - 50vw + var(--strip-gutter)); }
 }
+/* Bao 12/8/26: "Watch with sound" unmutes the hero loop; text + scrim fade out, Mute brings them back */
+button.home-hero-watch { background: none; border: 0; padding: 0; font: inherit; font-size: 0.75rem; cursor: pointer; }
+.home-hero-inner, .home-hero-scrim { transition: opacity 0.6s ease; }
+.home-hero.is-sound .home-hero-inner, .home-hero.is-sound .home-hero-scrim { opacity: 0; pointer-events: none; }
+.home-hero-sound-ctrls { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; display: flex; gap: 0.5rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+.home-hero.is-sound .home-hero-sound-ctrls { opacity: 1; pointer-events: auto; }
+.home-hero-ctrl { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; height: 2.1rem;
+  padding: 0 0.85rem; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; background: rgba(10,10,8,0.5);
+  color: #fff; font: inherit; font-size: 0.8rem; font-weight: 600; line-height: 1; cursor: pointer; }
+.home-hero-ctrl--icon { width: 2.1rem; padding: 0; }
+.home-hero-ctrl:hover, .home-hero-ctrl:focus-visible { background: rgba(10,10,8,0.75); }
+.home-hero-ico { display: block; flex: none; }
+
+/* Bao 12/8/26: show the whole 16:9 reel, no cropping.
+   Wide: hero box is 16:9 (capped at the viewport below the nav), title overlaid.
+   Phone: reel on top at 16:9, title + details on a dark band underneath. */
+@media (min-width: 720px) {
+  /* full-bleed width; 16:9 height until it would pass the viewport, then a slight top/bottom trim */
+  .home-hero { min-height: 0; height: min(56.25vw, calc(100svh - 4rem)); }
+}
+@media (max-width: 719px) {
+  .home-hero { display: block; min-height: 0; background-image: none; }
+  .home-hero-video { position: relative; inset: auto; z-index: 0; display: block; height: auto; aspect-ratio: 16 / 9; }
+  .home-hero-scrim { display: none; }
+  .home-hero-inner { padding-top: 1.25rem; }
+  .home-hero.is-sound .home-hero-inner { opacity: 1; pointer-events: auto; } /* text is below the video, nothing to clear */
+  .home-hero-sound-ctrls { top: 0.75rem; right: 0.75rem; bottom: auto; }
+}
+.home-hero.is-sound .home-hero-watch { visibility: hidden; }
