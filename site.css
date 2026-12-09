@@ -2490,3 +2490,15 @@ a.vp-card:hover {
 .home-thanks-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.2s ease; }
 .home-thanks-photo:hover img, .home-thanks-photo:focus-visible img { transform: scale(1.03); }
 .home-thanks-credit { margin: 0.35rem 0 0; font-size: 0.85rem; }
+.home-thanks-more { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: 0.5rem; text-align: center;
+  background: var(--accent-dim); color: var(--accent); font-weight: 700; text-decoration: none; line-height: 1.25; }
+.home-thanks-more:hover, .home-thanks-more:focus-visible { background: var(--accent); color: var(--ls-primary-foreground, #fff); }
+/* Home strip (2026 Aceno photos): favor the top of the frame so 16:9 crops keep heads */
+.home-below > .photo-strip--bleed .photo-strip-item img:not(.video-poster) { object-position: center 20%; }
+/* Credit under the home photo strip; pulls up into the strip's bottom margin */
+.home-strip-credit { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; margin: -1.25rem 0 1.75rem; font-size: 0.85rem; }
+.home-strip-more { font-weight: 700; font-size: 0.95rem; }
+.home-strip-credit > * { white-space: nowrap; }
+@media (min-width: 720px) {
+  .home-strip-credit { --strip-gutter: clamp(1.25rem, 4vw, 3rem); margin-inline: calc(50% - 50vw + var(--strip-gutter)); }
+}

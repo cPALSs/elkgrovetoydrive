@@ -58,21 +58,27 @@
     },
     "photos": [
       {
-        "src": "assets/photos/2025/celebration-santa-team.jpg",
-        "alt": "Santa with Toy Drive volunteers holding donated toys at the 2025 celebration",
-        "caption": "2025 celebration — Santa station with the volunteer crew"
+        "src": "/assets/photos/2026/aceno-fan-dance.jpg",
+        "alt": "Children perform a fan dance with blue and pink fans on stage"
       },
       {
-        "src": "assets/photos/2025/charity-cosumnes-fire.jpg",
-        "alt": "Toy delivery with Cosumnes Fire Station 71 for the 2025 Toy Drive",
-        "caption": "Toys delivered with Cosumnes Fire Station 71"
+        "src": "/assets/photos/2026/aceno-neil-nayyar.jpg",
+        "alt": "Neil Nayyar plays saxophone for the crowd"
+      },
+      {
+        "src": "/assets/photos/2026/aceno-santa-throne.jpg",
+        "alt": "A big group gathers around Santa's red throne"
       }
     ],
+    "photosCredit": "Photos: Aceno Creative",
+    "photosMore": {
+      "label": "See more photos",
+      "href": "/resources/media/#y2026"
+    },
     "thanks": "Thank you to our entire community who came out — sponsors, partners, volunteers, performers, families, and all the wonderful children who made the evening bright! Wrap-up to come soon!",
     "thanksPhotos": {
       "href": "/resources/media/#y2026",
       "label": "2026 event photos",
-      "credit": "Photos: Aceno Creative",
       "items": [
         {
           "src": "/assets/photos/2026/aceno-fan-dance.jpg",
@@ -81,12 +87,9 @@
         {
           "src": "/assets/photos/2026/aceno-neil-nayyar.jpg",
           "alt": "Neil Nayyar plays saxophone for the crowd"
-        },
-        {
-          "src": "/assets/photos/2026/aceno-santa-throne.jpg",
-          "alt": "A big group gathers around Santa's red throne"
         }
-      ]
+      ],
+      "moreLabel": "See event photos"
     }
   },
   "cta": {
@@ -104,11 +107,7 @@
     "sponsorHref": "/sponsorship/",
     "ticketsLabel": "Get free event tickets",
     "ticketsNavLabel": "Free tickets",
-    "ticketsHref": "/tickets/",
-    "santaPhotos": {
-      "label": "Event photos",
-      "href": "/resources/media/#y2026"
-    }
+    "ticketsHref": "/tickets/"
   },
   "volunteer": {
     "headline": "Volunteer for Toy Drive",

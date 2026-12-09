@@ -183,10 +183,11 @@
               ${h.toyNote ? `<p class="home-toy-note">${escapeHtml(h.toyNote)}</p>` : ""}
               ${h.thanks ? `<p class="home-thanks">${escapeHtml(h.thanks)}</p>` : ""}
               ${(() => {
-                // Bao 12/8/26: three 2026 event photos under the thank-you, linking to the Media page.
+                // Bao 12/8/26: two 2026 event photos + a "See event photos" card under the thank-you → Media page.
                 const tp = h.thanksPhotos;
                 if (!tp?.items?.length) return "";
-                const imgs = tp.items.slice(0, 3).map((p) => `<a class="home-thanks-photo" href="${escapeHtml(tp.href)}"><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt ?? "")}" loading="lazy" /></a>`).join("");
+                const imgs = tp.items.slice(0, 2).map((p) => `<a class="home-thanks-photo" href="${escapeHtml(tp.href)}"><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt ?? "")}" loading="lazy" /></a>`).join("")
+                  + `<a class="home-thanks-photo home-thanks-more" href="${escapeHtml(tp.href)}"><span>${escapeHtml(tp.moreLabel ?? "See event photos")} →</span></a>`;
                 return `<div class="home-thanks-photos" aria-label="${escapeHtml(tp.label ?? "Event photos")}">${imgs}</div>${tp.credit ? `<p class="home-thanks-credit muted">${escapeHtml(tp.credit)}</p>` : ""}`;
               })()}
             </div>
@@ -204,7 +205,8 @@
                 <a class="ls-btn ls-btn--secondary" href="${escapeHtml(c.sponsorHref ?? "/sponsorship/")}">${escapeHtml(c.sponsorLabel ?? "Sponsor the event")}</a>
               </div>
             </section>
-            ${renderPhotoStrip(h.photos, "From the 2025 celebration", { bleed: true })}
+            ${renderPhotoStrip(h.photos, "From the 2026 celebration", { bleed: true })}
+            ${h.photosCredit || h.photosMore ? `<div class="home-strip-credit">${h.photosMore ? `<a class="home-strip-more" href="${escapeHtml(h.photosMore.href)}">${escapeHtml(h.photosMore.label)} →</a>` : "<span></span>"}${h.photosCredit ? `<span class="muted">${escapeHtml(h.photosCredit)}</span>` : ""}</div>` : ""}
             ${renderHomeSponsors2026(site.sponsorship, sponsors2026Data, service2026Data)}
             ${renderHomeVolunteerPartners2026(volunteerPartnersData)}
           </div>
