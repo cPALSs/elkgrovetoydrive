@@ -1695,62 +1695,90 @@
       </figure>`;
   }
 
-  function renderMediaPage(media) {
-    const videos = media?.videos ?? [];
-    const posterWall = media?.posterWall;
-    const videosHeading = media?.videosHeading ?? "Videos";
-    const hasPosters = (posterWall?.posters ?? []).length > 0;
-    const tocItems = [];
-    if (videos.length) tocItems.push({ id: "videos", label: videosHeading });
-    const santa = media?.santaPhotos;
-    const santaCards = santa?.cards ?? [];
-    if (santaCards.length) tocItems.push({ id: "santa-photos", label: santa.heading ?? "Santa photos" });
-    if (hasPosters) {
-      tocItems.push({
-        id: "posters",
-        label: posterWall.tocLabel ?? posterWall.title ?? "Past fliers",
-      });
-    }
+  // Media = one section per year, newest first (modeled on eglny.com/about/history). Bao 12/8/26:
+  // no hosted photo sets — link the photographers' galleries (they sell prints), with up to 4 samples.
+  function renderMediaFileVideo(video) {
+    const title = video.title ?? "Highlight reel";
+    return `
+      <figure class="video-card">
+        <div class="video-embed video-embed--file">
+          <video controls playsinline preload="none"${video.poster ? ` poster="${escapeHtml(video.poster)}"` : ""} aria-label="${escapeHtml(title)}">
+            <source src="${escapeHtml(video.src)}" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="video-caption">${escapeHtml(title)}${video.credit ? ` <span class="media-credit">· ${escapeHtml(video.credit)}</span>` : ""}</figcaption>
+      </figure>`;
+  }
 
-    const sortedVideos = [...videos].sort((a, b) =>
-      String(b.year ?? "").localeCompare(String(a.year ?? ""))
-    );
-    const videoCards = sortedVideos.map(renderMediaVideoCard).join("");
+  function renderMediaYearFlier(y) {
+    if (!y.poster) return "";
+    const src = navPrefix() + y.poster;
+    const alt = `${y.year} Toy Drive flier — ${y.title ?? ""}`.trim();
+    return `
+      <button type="button" class="poster-card poster-card--interactive media-year-flier" data-ls-lightbox data-ls-lightbox-group="celebration-fliers" data-ls-lightbox-src="${escapeHtml(src)}" data-ls-lightbox-alt="${escapeHtml(alt)}" data-ls-lightbox-caption="${escapeHtml(alt)}" aria-label="View ${escapeHtml(alt)}">
+        <span class="media-flier-bg" style="background-image:url('${escapeHtml(src)}')" aria-hidden="true"></span>
+        <img class="poster-image" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" />
+      </button>`;
+  }
 
-    const videosHtml = videos.length
-      ? `
-      <section class="content-section ls-doc-section" id="videos" data-doc-section>
-        <h2>${escapeHtml(videosHeading)}</h2>
-        <div class="video-grid">${videoCards}</div>
-      </section>`
-      : "";
-
-    const santaHtml = santaCards.length
-      ? `
-      <section class="content-section ls-doc-section" id="santa-photos" data-doc-section>
-        <h2>${escapeHtml(santa.heading ?? "Santa photos")}</h2>
-        ${santa.intro ? `<p>${escapeHtml(santa.intro)}</p>` : ""}
-        <div class="resource-card-grid santa-photo-grid">${santaCards
+  function renderMediaGallery(g) {
+    const samples = (g.samples ?? []).slice(0, 4);
+    const badge = g.badge ? ` <span class="ls-chip santa-photo-badge">${escapeHtml(g.badge)}</span>` : "";
+    const by = g.by ? `<p class="media-gallery-by">by ${escapeHtml(g.by)}</p>` : "";
+    const grid = samples.length
+      ? `<div class="media-sample-grid">${samples
           .map(
-            (c) => `
-          <a class="resource-card santa-photo-card" href="${escapeHtml(c.href)}" target="_blank" rel="noopener noreferrer">
-            <h3 class="santa-photo-title">${escapeHtml(c.title)}${c.badge ? ` <span class="ls-chip santa-photo-badge">${escapeHtml(c.badge)}</span>` : ""}</h3>
-            ${c.by ? `<p class="santa-photo-by">by ${escapeHtml(c.by)}</p>` : ""}
-            ${c.body ? `<p>${escapeHtml(c.body)}</p>` : ""}
+            (s) => `
+          <a class="media-sample" href="${escapeHtml(g.href)}" target="_blank" rel="noopener noreferrer">
+            <img src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt ?? "")}" loading="lazy" />
           </a>`,
           )
-          .join("")}</div>
-      </section>`
+          .join("")}</div>`
       : "";
-    const postersHtml = hasPosters ? renderPosterWall(posterWall) : "";
+    const label = g.badge ? "Open gallery" : "See all photos";
+    return `
+      <div class="media-gallery">
+        <h3 class="media-gallery-title">${escapeHtml(g.heading)}${badge}</h3>
+        ${by}
+        ${grid}
+        <p class="media-gallery-foot">${g.note ? `${escapeHtml(g.note)} ` : ""}<a class="media-see-all" href="${escapeHtml(g.href)}" target="_blank" rel="noopener noreferrer">${label} →</a></p>
+      </div>`;
+  }
+
+  function renderMediaYear(y) {
+    const id = `y${y.year}`;
+    const v = y.video;
+    const videoHtml = !v ? "" : v.kind === "file" ? renderMediaFileVideo(v) : renderMediaVideoCard({ ...v, year: null });
+    const meta = `
+      <div class="media-year-copy">
+        ${y.title ? `<p class="media-year-title">${escapeHtml(y.title)}</p>` : ""}
+        <p class="media-year-when">${escapeHtml([y.date, y.venue].filter(Boolean).join(" · "))}</p>
+      </div>`;
+    const flier = renderMediaYearFlier(y);
+    // Wide: year + text on top, then flier | reel at the same height. Phone: flier sits right of the
+    // year + text, reel gets its own row (CSS grid areas).
+    const top = `
+      <div class="media-year-layout${videoHtml ? "" : " media-year-layout--no-video"}">
+        <div class="media-year-head"><h2>${escapeHtml(String(y.year))}</h2>${meta}</div>
+        ${flier}
+        ${videoHtml ? `<div class="media-year-reel">${videoHtml}</div>` : ""}
+      </div>`;
+    return `
+      <section class="content-section ls-doc-section media-year" id="${id}" data-doc-section>
+        ${top}
+        ${(y.galleries ?? []).map(renderMediaGallery).join("")}
+      </section>`;
+  }
+
+  function renderMediaPage(media) {
+    const years = [...(media?.years ?? [])].sort((a, b) => Number(b.year) - Number(a.year));
+    const tocItems = years.map((y) => ({ id: `y${y.year}`, label: String(y.year) }));
     const contact = media?.contactNote
       ? `<p class="muted media-contact-note">${escapeHtml(media.contactNote)}</p>`
       : "";
-    const empty =
-      !videos.length && !hasPosters
-        ? `<p class="muted">Media coming soon.</p>`
-        : "";
-    const mainHtml = `${videosHtml}${santaHtml}${postersHtml}${empty}${contact}`;
+    const mainHtml = years.length
+      ? `${years.map(renderMediaYear).join("")}${contact}`
+      : `<p class="muted">Media coming soon.</p>${contact}`;
 
     return `
       <section class="hero">

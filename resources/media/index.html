@@ -6,15 +6,15 @@
   <script src="../../analytics.js"></script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Elk Grove Toy Drive Celebration media — highlight reels and past fliers." />
+  <meta name="description" content="Elk Grove Toy Drive Celebration media by year — highlight reels, fliers, and links to the photographers’ galleries." />
   <link rel="canonical" href="https://elkgrovetoydrive.com/resources/media/" />
   <meta property="og:title" content="Media — Elk Grove Toy Drive Celebration" />
-  <meta property="og:description" content="Elk Grove Toy Drive Celebration media — highlight reels and past fliers." />
+  <meta property="og:description" content="Elk Grove Toy Drive Celebration media by year — highlight reels, fliers, and links to the photographers’ galleries." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://elkgrovetoydrive.com/resources/media/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Media — Elk Grove Toy Drive Celebration" />
-  <meta name="twitter:description" content="Elk Grove Toy Drive Celebration media — highlight reels and past fliers." />
+  <meta name="twitter:description" content="Elk Grove Toy Drive Celebration media by year — highlight reels, fliers, and links to the photographers’ galleries." />
 
   <title>Media — Elk Grove Toy Drive Celebration</title>
   <script src="../../clean-urls.js"></script>
@@ -68,6 +68,8 @@
         initDocToc();
         initMediaPlayers();
         mountFooter(site);
+        // Page is rendered after load, so honor #y2026-style links once the sections exist.
+        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
       } catch (err) {
         document.getElementById("main").innerHTML = `<p class="error-panel">${escapeHtml(err.message)}</p>`;
       }

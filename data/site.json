@@ -41,20 +41,20 @@
     "goal": "Our goal is 1,000 toys!",
     "toyNote": null,
     "video": {
-      "src": "/assets/video/2025-highlights-hero-480.mp4",
+      "src": "/assets/video/2026-highlights-hero-480.mp4",
       "sources": [
         {
-          "src": "/assets/video/2025-highlights-hero-720.mp4",
+          "src": "/assets/video/2026-highlights-hero-720.mp4",
           "media": "(min-width: 768px)"
         },
         {
-          "src": "/assets/video/2025-highlights-hero-480.mp4"
+          "src": "/assets/video/2026-highlights-hero-480.mp4"
         }
       ],
-      "poster": "/assets/video/2025-highlights-hero.jpg",
-      "label": "Highlights from the 2025 celebration",
-      "watchHref": "https://www.youtube.com/watch?v=ILw8RkmHHyM",
-      "watchLabel": "Watch on YouTube"
+      "poster": "/assets/video/2026-highlights-hero.jpg",
+      "label": "Highlights from the 2026 celebration",
+      "watchHref": "/resources/media/#y2026",
+      "watchLabel": "Watch with sound"
     },
     "photos": [
       {
@@ -68,7 +68,26 @@
         "caption": "Toys delivered with Cosumnes Fire Station 71"
       }
     ],
-    "thanks": "Thank you to our entire community who came out — sponsors, partners, volunteers, performers, families, and all the wonderful children who made the evening bright! Wrap-up to come soon!"
+    "thanks": "Thank you to our entire community who came out — sponsors, partners, volunteers, performers, families, and all the wonderful children who made the evening bright! Wrap-up to come soon!",
+    "thanksPhotos": {
+      "href": "/resources/media/#y2026",
+      "label": "2026 event photos",
+      "credit": "Photos: Aceno Creative",
+      "items": [
+        {
+          "src": "/assets/photos/2026/aceno-fan-dance.jpg",
+          "alt": "Children perform a fan dance with blue and pink fans on stage"
+        },
+        {
+          "src": "/assets/photos/2026/aceno-neil-nayyar.jpg",
+          "alt": "Neil Nayyar plays saxophone for the crowd"
+        },
+        {
+          "src": "/assets/photos/2026/aceno-santa-throne.jpg",
+          "alt": "A big group gathers around Santa's red throne"
+        }
+      ]
+    }
   },
   "cta": {
     "primaryLabel": "Join the team",
@@ -87,9 +106,8 @@
     "ticketsNavLabel": "Free tickets",
     "ticketsHref": "/tickets/",
     "santaPhotos": {
-      "label": "Santa photos",
-      "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/Santa-Photos-2026/?storeId=10339#/home",
-      "badge": "Coming soon"
+      "label": "Event photos",
+      "href": "/resources/media/#y2026"
     }
   },
   "volunteer": {
@@ -505,87 +523,146 @@
   },
   "media": {
     "headline": "Media",
-    "lead": "Highlight reels, Santa photos, and past celebration fliers from Elk Grove Toy Drive.",
+    "lead": "Each year's celebration in highlight reels, fliers, and photos — newest first. Galleries are hosted by the photographers; see all and order prints there.",
     "contactNote": "Media inquiries: contact@elkgrovetoydrive.com",
-    "videos": [
+    "years": [
+      {
+        "year": 2026,
+        "title": "10th Annual Elk Grove Toy Drive Celebration",
+        "date": "Sunday, December 6, 2026",
+        "venue": "District 56, 8230 Civic Center Drive, Elk Grove",
+        "video": {
+          "kind": "file",
+          "src": "/assets/video/2026-highlights-720.mp4",
+          "poster": "/assets/video/2026-highlights.jpg",
+          "title": "Highlights — 10th Annual Elk Grove Toy Drive Celebration (2026)",
+          "credit": "Video: Aceno Creative"
+        },
+        "poster": "posters/2026.jpg?v=20261206aceno",
+        "galleries": [
+          {
+            "heading": "Event photos",
+            "by": "Aceno Creative",
+            "href": "https://acenocreative.pixieset.com/2026christmastoydrive/",
+            "note": "See the full gallery and order prints from Aceno Creative.",
+            "samples": [
+              {
+                "src": "/assets/photos/2026/aceno-fan-dance.jpg",
+                "alt": "Children perform a fan dance with blue and pink fans on stage"
+              },
+              {
+                "src": "/assets/photos/2026/aceno-neil-nayyar.jpg",
+                "alt": "Neil Nayyar plays saxophone for the crowd"
+              },
+              {
+                "src": "/assets/photos/2026/aceno-crafts.jpg",
+                "alt": "Kids in Santa hats at a holiday craft table"
+              },
+              {
+                "src": "/assets/photos/2026/aceno-santa-throne.jpg",
+                "alt": "A big group gathers around Santa's red throne"
+              }
+            ]
+          },
+          {
+            "heading": "Santa photos",
+            "by": "Knoxwood Productions",
+            "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/Santa-Photos-2026/?storeId=10339#/home",
+            "badge": "Coming soon",
+            "note": "Look up and download your family's photos with Santa.",
+            "samples": []
+          }
+        ]
+      },
       {
         "year": 2025,
-        "youtubeId": "ILw8RkmHHyM",
-        "title": "Highlights — 9th Annual Christmas Toy Drive & Celebration (2025)"
+        "title": "9th Annual Christmas Toy Drive",
+        "date": "Sunday, December 14, 2025",
+        "venue": "District 56, 8230 Civic Center Drive, Elk Grove",
+        "video": {
+          "kind": "youtube",
+          "youtubeId": "ILw8RkmHHyM",
+          "title": "Highlights — 9th Annual Christmas Toy Drive & Celebration (2025)"
+        },
+        "poster": "posters/2025.jpg",
+        "galleries": [
+          {
+            "heading": "Santa photos",
+            "by": "Knoxwood Productions",
+            "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/santa-toy-drive-2025/",
+            "note": "Look up and download your family's photos with Santa.",
+            "samples": [
+              {
+                "src": "/assets/photos/2025/knoxwood-santa-047.jpg",
+                "alt": "A couple and their two dogs with Santa"
+              },
+              {
+                "src": "/assets/photos/2025/knoxwood-santa-323.jpg",
+                "alt": "Two girls in red dresses with Santa"
+              },
+              {
+                "src": "/assets/photos/2025/knoxwood-santa-185.jpg",
+                "alt": "A family with three kids on Santa's throne"
+              },
+              {
+                "src": "/assets/photos/2025/knoxwood-santa-553.jpg",
+                "alt": "Four boys with Santa"
+              }
+            ]
+          }
+        ]
       },
       {
         "year": 2024,
-        "youtubeId": "kH9Q0HK7O-s",
-        "title": "Highlight Reel — 8th Annual Christmas Toy Drive & Celebration (2024)"
+        "title": "8th Annual Toy Drive",
+        "date": "Sunday, December 15, 2024",
+        "venue": "District 56, 8230 Civic Center Drive, Elk Grove",
+        "video": {
+          "kind": "youtube",
+          "youtubeId": "kH9Q0HK7O-s",
+          "title": "Highlight Reel — 8th Annual Christmas Toy Drive & Celebration (2024)"
+        },
+        "poster": "posters/2024.jpg",
+        "galleries": []
       },
       {
         "year": 2023,
-        "youtubeId": "lkmEAe8ozio",
-        "title": "Highlight Reel — 7th Annual Christmas Toy Drive & Celebration (2023)"
+        "title": "Annual Christmas Toy Drive",
+        "date": "Sunday, December 3, 2023",
+        "venue": "District 56, 8230 Civic Center Drive, Elk Grove",
+        "video": {
+          "kind": "youtube",
+          "youtubeId": "lkmEAe8ozio",
+          "title": "Highlight Reel — 7th Annual Christmas Toy Drive & Celebration (2023)"
+        },
+        "poster": "posters/2023.jpg",
+        "galleries": []
+      },
+      {
+        "year": 2022,
+        "title": "Annual Christmas Toy Drive",
+        "date": "Sunday, December 4, 2022",
+        "venue": "District 56, 8230 Civic Center Drive, Elk Grove",
+        "poster": "posters/2022.jpg",
+        "galleries": []
+      },
+      {
+        "year": 2019,
+        "title": "3rd Annual Toy Drive & Poker Night",
+        "date": "Saturday, December 14, 2019",
+        "venue": "Sacramento Asian Sports Foundation, 9040 High Tech Ct, Elk Grove",
+        "poster": "posters/2019.jpg",
+        "galleries": []
+      },
+      {
+        "year": 2018,
+        "title": "2nd Annual Christmas Toy Drive Extravaganza",
+        "date": "Friday, November 30, 2018",
+        "venue": "Wackford Community Event Center, 9014 Bruceville Road, Elk Grove",
+        "poster": "posters/2018.jpg",
+        "galleries": []
       }
-    ],
-    "videosHeading": "Videos",
-    "posterWall": {
-      "title": "Celebration fliers",
-      "tocLabel": "Celebration fliers",
-      "intro": "Season fliers from recent Elk Grove Toy Drive Celebrations.",
-      "posters": [
-        {
-          "year": 2026,
-          "venue": "District 56",
-          "image": "posters/2026.jpg?v=20261206aceno"
-        },
-        {
-          "year": 2025,
-          "venue": "District 56",
-          "image": "posters/2025.jpg"
-        },
-        {
-          "year": 2024,
-          "venue": "District 56",
-          "image": "posters/2024.jpg"
-        },
-        {
-          "year": 2023,
-          "venue": "District 56",
-          "image": "posters/2023.jpg"
-        },
-        {
-          "year": 2022,
-          "venue": "Elk Grove",
-          "image": "posters/2022.jpg"
-        },
-        {
-          "year": 2019,
-          "venue": "Elk Grove",
-          "image": "posters/2019.jpg"
-        },
-        {
-          "year": 2018,
-          "venue": "Elk Grove",
-          "image": "posters/2018.jpg"
-        }
-      ],
-      "note": null
-    },
-    "santaPhotos": {
-      "heading": "Santa photos",
-      "cards": [
-        {
-          "title": "2026 Santa Photos",
-          "by": "Knoxwood Productions",
-          "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/Santa-Photos-2026/?storeId=10339#/home",
-          "badge": "Coming soon",
-          "body": "Photos will be posted within 24 to 48 hours of the celebration."
-        },
-        {
-          "title": "2025 Santa Photos",
-          "by": "Knoxwood Productions",
-          "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/santa-toy-drive-2025/",
-          "body": "Look up and download your family's photos from the 2025 celebration."
-        }
-      ]
-    }
+    ]
   },
   "footer": {
     "thankYou2026": "Thank you to our Toy Drive sponsors and supporters",

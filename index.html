@@ -144,10 +144,11 @@
         const ticketsBtn = ticketsHref
           ? `<a class="ls-btn ls-btn--primary" href="${escapeHtml(ticketsHref)}" target="_blank" rel="noopener" data-notice="ticketsEnded">${escapeHtml(ticketsLabel)}</a>`
           : `<a class="ls-btn ls-btn--primary" href="#" aria-disabled="true">${escapeHtml(ticketsLabel)}</a>`;
-        // Bao 12/6/26: Santa photos button after Donate, with a badge until the gallery is posted.
+        // Bao 12/6/26: photos button after Donate (badge optional). 12/8/26: "Event photos" → Media page, 2026 section.
         const sp = c.santaPhotos || {};
+        const spExternal = /^https?:/i.test(sp.href || "");
         const santaBtn = sp.href
-          ? `<a class="ls-btn ls-btn--secondary home-santa-btn" href="${escapeHtml(sp.href)}" target="_blank" rel="noopener">${escapeHtml(sp.label || "Santa photos")}${sp.badge ? ` <span class="ls-chip home-santa-badge">${escapeHtml(sp.badge)}</span>` : ""}</a>`
+          ? `<a class="ls-btn ls-btn--secondary home-santa-btn" href="${escapeHtml(sp.href)}"${spExternal ? ' target="_blank" rel="noopener"' : ""}>${escapeHtml(sp.label || "Santa photos")}${sp.badge ? ` <span class="ls-chip home-santa-badge">${escapeHtml(sp.badge)}</span>` : ""}</a>`
           : "";
         const goalHtml = h.goal ? `<p class="home-goal">${escapeHtml(h.goal)}</p>` : "";
         const ticketsCta = `${goalHtml}<div class="cta-row home-intro-cta">${ticketsBtn}${donateBtn}${santaBtn}</div>`;
@@ -181,6 +182,13 @@
               <p class="home-intro">${escapeHtml(h.intro)}</p>
               ${h.toyNote ? `<p class="home-toy-note">${escapeHtml(h.toyNote)}</p>` : ""}
               ${h.thanks ? `<p class="home-thanks">${escapeHtml(h.thanks)}</p>` : ""}
+              ${(() => {
+                // Bao 12/8/26: three 2026 event photos under the thank-you, linking to the Media page.
+                const tp = h.thanksPhotos;
+                if (!tp?.items?.length) return "";
+                const imgs = tp.items.slice(0, 3).map((p) => `<a class="home-thanks-photo" href="${escapeHtml(tp.href)}"><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt ?? "")}" loading="lazy" /></a>`).join("");
+                return `<div class="home-thanks-photos" aria-label="${escapeHtml(tp.label ?? "Event photos")}">${imgs}</div>${tp.credit ? `<p class="home-thanks-credit muted">${escapeHtml(tp.credit)}</p>` : ""}`;
+              })()}
             </div>
             ${renderHomeFlyer(h.flyer)}
           </div>
