@@ -2529,6 +2529,10 @@ button.home-hero-watch { background: none; border: 0; padding: 0; font: inherit;
   .home-hero-scrim { display: none; }
   .home-hero-inner { padding-top: 1.25rem; }
   .home-hero.is-sound .home-hero-inner { opacity: 1; pointer-events: auto; } /* text is below the video, nothing to clear */
-  .home-hero-sound-ctrls { top: 0.75rem; right: 0.75rem; bottom: auto; }
+  /* Watch with sound + Restart/Mute sit over the reel's lower right (reel is 56.25vw tall) */
+  .home-hero-sound-ctrls { top: calc(56.25vw - 2.1rem - 0.75rem); right: 0.75rem; bottom: auto; }
+  .home-hero .home-hero-watch { position: absolute; z-index: 2; top: calc(56.25vw - 2.1rem - 0.75rem); right: 0.75rem;
+    height: 2.1rem; padding: 0 0.85rem; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px;
+    background: rgba(10,10,8,0.5); color: #fff; font-size: 0.8rem; }
 }
 .home-hero.is-sound .home-hero-watch { visibility: hidden; }
