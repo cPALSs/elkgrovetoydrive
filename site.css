@@ -268,7 +268,7 @@ body.ls-nav-open {
     display: none;
   }
 
-  /* Unwrap mobile columns so desktop keeps About · Production · Media. */
+  /* Unwrap mobile columns so desktop reads About · Memories · Production (Bao 12/10/26). */
   .site-nav-col {
     display: contents;
   }
@@ -277,11 +277,11 @@ body.ls-nav-open {
     order: 1;
   }
 
-  .ls-nav-group[data-nav-section="production"] {
+  .ls-nav-group[data-nav-section="memories"] {
     order: 2;
   }
 
-  .ls-nav-group[data-nav-section="media"] {
+  .ls-nav-group[data-nav-section="production"] {
     order: 3;
   }
 
