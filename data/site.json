@@ -85,8 +85,8 @@
           "alt": "Children perform a fan dance with blue and pink fans on stage"
         },
         {
-          "src": "/assets/photos/2026/aceno-neil-nayyar.jpg",
-          "alt": "Neil Nayyar plays saxophone for the crowd"
+          "src": "/assets/photos/2026/knoxwood-santa-9878.jpg",
+          "alt": "A big family group poses with Santa in his red chair"
         }
       ],
       "moreLabel": "See event photos"
@@ -566,10 +566,26 @@
           {
             "heading": "Santa photos",
             "by": "Knoxwood Productions",
-            "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/Santa-Photos-2026/?storeId=10339#/home",
-            "badge": "Coming soon",
+            "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/santa-photos-2026-new/#/home",
             "note": "Look up and download your family's photos with Santa.",
-            "samples": []
+            "samples": [
+              {
+                "src": "/assets/photos/2026/knoxwood-santa-9878.jpg",
+                "alt": "A big family group poses with Santa in his red chair"
+              },
+              {
+                "src": "/assets/photos/2026/knoxwood-santa-0001.jpg",
+                "alt": "A family with Santa in his red chair"
+              },
+              {
+                "src": "/assets/photos/2026/knoxwood-santa-0119.jpg",
+                "alt": "Children gathered around Santa in his red chair"
+              },
+              {
+                "src": "/assets/photos/2026/knoxwood-santa-9938.jpg",
+                "alt": "Three boys with Santa"
+              }
+            ]
           }
         ]
       },
