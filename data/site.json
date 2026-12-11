@@ -101,6 +101,10 @@
     "buildHref": "/fund-the-fete/",
     "donateLabel": "Donate",
     "donateHref": "https://www.zeffy.com/en-US/donation-form/toy-drive-2026-donations",
+    "santaPhotos": {
+      "label": "Santa photos",
+      "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/santa-photos-2026-new/#/home"
+    },
     "sponsorsLabel": "2025 sponsors & supporters",
     "sponsorsHref": "/sponsorship/#thank-you-2025",
     "sponsorLabel": "Sponsor the event",
@@ -566,8 +570,7 @@
           {
             "heading": "Santa photos",
             "by": "Knoxwood Productions",
-            "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/Santa-Photos-2026/?storeId=10339#/home",
-            "badge": "Coming soon",
+            "href": "https://knoxwood-productions.mypixhome.com/instant-gallery/santa-photos-2026-new/#/home",
             "note": "Look up and download your family's photos with Santa.",
             "samples": []
           }
